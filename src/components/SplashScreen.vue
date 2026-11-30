@@ -118,8 +118,6 @@ const cssVars = computed(() => {
     ...{ "--accent-color2": props.highlightColor == null ? props.cssVars["--accent-color2"] : props.highlightColor },
   };
 });
-
-const emits = defineEmits(["close"]);
 </script>
 
 <style lang="less">
