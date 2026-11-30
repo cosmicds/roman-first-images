@@ -2,6 +2,8 @@
   <v-overlay
     id="splash-overlay"
     :model-value="true"
+    persistent
+    no-click-animation
     absolute
     opacity="0.6"
     :style="cssVars"
@@ -12,18 +14,17 @@
         :style="cssVars"
       >
         <div id="first-splash-row">
-          <font-awesome-icon
-            id="close-splash-button"
-            icon="xmark"
-            tabindex="0"
-          />
           <div
             id="splash-screen-text"
             class="mb-2"
           >
-            <p class="highlight">
-              {{ title }}!
-            </p>
+            <img
+              id="splash-preview"
+              class="mb-4"
+              :src="previewSrc"
+              :alt="title"
+            />
+            <p>in an interactive "night sky" view.</p>
           </div>
         </div>
 
@@ -58,27 +59,22 @@
               NASA
             </a>,
             <a
-              href="https://www.cfa.harvard.edu"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Center for Astrophysics | Harvard & Smithsonian</a>,
-            <a
               href="https://www.cosmicds.cfa.harvard.edu/"
               target="_blank"
               rel="noopener noreferrer"
-            >Cosmic Data Stories</a>
+            >Cosmic Data Stories</a>,
             and
             <a
               href="https://www.worldwidetelescope.org/home/"
               target="_blank"
               rel="noopener noreferrer"
             >WorldWide Telescope</a>
-            using the first images from the
+            using First Images from the
             <a
               href="https://science.nasa.gov/mission/roman-space-telescope"
               target="_blank"
               rel="noopener noreferrer"
-            >Roman Space Telescope</a>.
+            >Nancy Grace Roman Space Telescope</a>.
           </span>
         </div>
       </div>
@@ -89,6 +85,10 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { FocusTrap } from "focus-trap-vue";
+
+// in public/ (index.html's og:image uses it too); bound as a string so Vite doesn't
+// resolve it relative to this file, as it would a literal src="./preview.jpg"
+const previewSrc = "./preview.jpg";
 
 const cfaExtraLogo = [
   {
@@ -124,7 +124,7 @@ const cssVars = computed(() => {
 #splash-overlay {
   align-items: center;
   justify-content: center;
-  font-size: min(8vw, 5vh);
+  font-size: min(5vw, 3vh);
   transition:
     width 0.5s,
     height 0.5s;
@@ -185,19 +185,10 @@ const cssVars = computed(() => {
     width: 100%;
   }
 
-  #close-splash-button {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    text-align: end;
-    color: white;
-    font-size: min(5vw, 4vh);
-    padding: 0.25rem;
-    margin: -0.25rem;
-
-    &:hover {
-      cursor: pointer;
-    }
+  #splash-preview {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   #splash-screen-text {
@@ -242,7 +233,17 @@ const cssVars = computed(() => {
   }
 
   #splash-screen-credit-logos {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+
+    // a wrapping row, so row-gap adds space only when the logos wrap onto a second line
+    #icons-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      row-gap: 1.5em;
+    }
+
     img {
       height: 2.5rem;
       vertical-align: middle;
