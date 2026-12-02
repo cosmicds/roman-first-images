@@ -41,12 +41,12 @@
                 src="@/assets/Roman-insignia-white.png"
               />
             </a>
-            <credit-logos
+            <!-- <credit-logos
               id="splash-screen-credit-logos"
               logo-size="2rem"
               :default-logos="['cosmicds', 'wwt', 'nasa']"
               :extra-logos="cfaExtraLogo"
-            />
+            /> -->
           </div>
 
           <span>
