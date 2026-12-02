@@ -90,7 +90,7 @@ import { FocusTrap } from "focus-trap-vue";
 // resolve it relative to this file, as it would a literal src="./preview.jpg"
 const previewSrc = "./preview.jpg";
 
-const cfaExtraLogo = [
+const _cfaExtraLogo = [
   {
     src: "./CfA_Logo_Vertical_Reverse.png",
     href: "https://www.cfa.harvard.edu/",
