@@ -11,12 +11,12 @@
   <h1>User Guide</h1>
   <v-container class="pa-0">
     <p>
-      This 
+      This
       <a
         href="https://www.cosmicds.cfa.harvard.edu"
         target="_blank"
         rel="noopener noreferrer"
-      >Cosmic Data Story</a> 
+      >Cosmic Data Story</a>
       provides a contextual, deep dive into the stunning new imagery from the Nancy Grace Roman Space Telescope. You can compare Roman's First Images with observations from other telescopes in space and on the ground.
     </p>
     <p>
@@ -127,7 +127,7 @@
               size="lg"
             ></font-awesome-icon>
             <strong>Controls</strong>: show or hide display options
-          </li> 
+          </li>
           <li>
             <font-awesome-icon
               class="bullet-icon button-icon"
@@ -158,7 +158,7 @@
         There are multiple ways to change the image you are viewing.
         <ul class="text-list">
           <li v-if="imagesLoaded.every((loaded) => loaded)">
-            <strong>{{ touchscreen ? "Tap " : "Click " }}</strong> 
+            <strong>{{ touchscreen ? "Tap " : "Click " }}</strong>
              <font-awesome-icon
               class="button-icon"
               icon="images"
@@ -181,18 +181,19 @@
         <ul class="text-list">
           <li><strong>{{ touchscreen ? "tap" : "click" }}</strong> an object's <strong>label</strong> to fly to
             and read about it.</li>
-          <li>Places with 
+          <li>Places with
             <font-awesome-icon
               icon="image"
               title="picture"
             ></font-awesome-icon> have an image from another telescope to compare. Use the slider that appears to fade between it and the Roman image.
           </li>
-          <li>Places with 
+          <li>Places with
             <font-awesome-icon
               icon="images"
               title="pictures"
             ></font-awesome-icon> have multiple comparison images. Use the dropdown menus on the slider labels to toggle between them.
           </li>
+          <li>Place labels will be hidden when an object is selected. Close the object card to bring back the labels.</li>
         </ul>
         <h2 class="user-guide-header mt-5">Controls</h2>
         <ul class="text-list">
@@ -213,7 +214,7 @@
           </ul>
 
           <li>
-            <strong>Opacity Slider</strong>: show or hide a slider that fades between two images. 
+            <strong>Opacity Slider</strong>: show or hide a slider that fades between two images.
           </li>
           <li>
             <strong>Adjust Image</strong>: show controls for adjusting the brightness and contrast of the image in view. The
@@ -234,8 +235,9 @@
         <div class="credits">
           <h2>Credits:</h2>
           <p>
-            Roman imagery, informational text about the mission and Nancy Grace Roman, and suggestions for Points of Interst to highlight provided by the
-            <strong><a href="https://science.nasa.gov/mission/roman-space-telescope/">NASA Roman</a></strong> Communications Team.
+            Roman imagery, informational text about the mission and Nancy Grace Roman, and suggestions for Points of
+            Interest to highlight were provided by the
+            <strong><a href="https://science.nasa.gov/mission/roman-space-telescope/">NASA Roman</a></strong> First Images team.
           </p>
           <h3>
             <a

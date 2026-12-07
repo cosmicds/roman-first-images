@@ -16,6 +16,7 @@ declare module 'vue' {
     CrossfadeSlider: typeof import('./src/components/CrossfadeSlider.vue')['default']
     ExpansionWrapper: typeof import('./src/components/ExpansionWrapper.vue')['default']
     FolderView: typeof import('./src/components/FolderView.vue')['default']
+    IconButton: typeof import('./src/components/IconButton.vue')['default']
     ImagePicker: typeof import('./src/components/ImagePicker.vue')['default']
     ImagesetPreview: typeof import('./src/components/ImagesetPreview.vue')['default']
     Infobox: typeof import('./src/components/Infobox.vue')['default']

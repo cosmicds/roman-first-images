@@ -35,7 +35,7 @@ export const tourBText = {
   ] },
   
   "roman-fov": { "text": [
-    `Press the {icon:sliders} button to open this Control Box. Check "Roman View" to see how much sky Roman can cover in one pointing. Compare it with Hubble and Webb's Views.`
+    `Press {icon:sliders} to open this Control Box. Check "Roman View" to see how much sky Roman can cover in one pointing. Compare it with Hubble and Webb's Views.`
   ]},
   
   "slider": { "text": [
@@ -105,7 +105,7 @@ export const tourCText = {
   ] },
 
   "roman-fov": { "text": [
-    `Press the {icon:sliders} button to open this Control Box. Check "Roman View" to see how much sky Roman can cover in one pointing. Compare it with Hubble and Webb's Views.`
+    `Press {icon:sliders} to open this Control Box. Check "Roman View" to see how much sky Roman can cover in one pointing. Compare it with Hubble and Webb's Views.`
   ]},
 
   "slider": { "text": [
@@ -145,7 +145,7 @@ export const tourDText = {
   ] },
   
   "roman-fov": { "text": [
-    `Press the {icon:sliders} button to open this Control Box. Check "Roman View" to see how much sky Roman can cover in one pointing. Compare it with Hubble and Webb's Views.`
+    `Press {icon:sliders} to open this Control Box. Check "Roman View" to see how much sky Roman can cover in one pointing. Compare it with Hubble and Webb's Views.`
   ]},
   
   "slider": { "text": [
