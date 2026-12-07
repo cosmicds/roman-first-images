@@ -351,7 +351,7 @@
             <icon-button
               v-if="!hideUI && !barLayout"
               v-model="showImagePicker"
-              :class="['sheet-toggle', { 'image-picker-highlight': onLastTourStep }]"
+              :class="['sheet-toggle', { 'image-picker-highlight': pickerGlow }]"
               :disabled="buttonDisabled('images')"
               icon="images"
               aria-label="Pick Another Image"
@@ -883,7 +883,7 @@
         />
         <icon-button
           :model-value="showImagePicker"
-          :class="['sheet-toggle', { 'image-picker-highlight': onLastTourStep }]"
+          :class="['sheet-toggle', { 'image-picker-highlight': pickerGlow }]"
           :disabled="buttonDisabled('images')"
           icon="images"
           aria-label="Pick Another Image"
@@ -2414,6 +2414,21 @@ const tellMeMoreComparison = computed({
 });
 
 const showImagePicker = ref(false);
+// the tour's last step points to the image picker with a glow on its button, gone once the tour closes or the picker
+// opens; it also fades by itself after 10 seconds (its CSS animation). Coming back to the last step brings it back
+const pickerGlowDone = ref(false);
+watch(onLastTourStep, (last) => {
+  if (last) {
+    pickerGlowDone.value = false;
+  }
+});
+watch(showImagePicker, (open) => {
+  if (open) {
+    pickerGlowDone.value = true;
+  }
+});
+const pickerGlow = computed(() => showTour.value && onLastTourStep.value && !pickerGlowDone.value);
+
 
 function pickImage(index: number) {
   showImagePicker.value = false;
@@ -2602,6 +2617,17 @@ body {
 // the tour's last step points to the image picker: a glowing ring around its button
 #top-content .icon-wrapper.image-picker-highlight,
 #drawer-bar .icon-wrapper.image-picker-highlight {
+  animation: image-picker-glow 10s forwards;
+}
+
+@keyframes image-picker-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgba(255, 225, 77, 0),
+      0 0 12px 4px rgba(255, 225, 77, 0),
+      0 0 24px 8px rgba(255, 225, 77, 0);
+  }
+  5%, 85% {
   box-shadow:
     0 0 0 2px #ffe14d,
     0 0 12px 4px rgba(255, 225, 77, 0.95),
