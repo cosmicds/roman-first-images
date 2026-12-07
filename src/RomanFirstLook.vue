@@ -2628,10 +2628,11 @@ body {
       0 0 24px 8px rgba(255, 225, 77, 0);
   }
   5%, 85% {
-  box-shadow:
-    0 0 0 2px #ffe14d,
-    0 0 12px 4px rgba(255, 225, 77, 0.95),
-    0 0 24px 8px rgba(255, 225, 77, 0.5);
+    box-shadow:
+      0 0 0 2px #ffe14d,
+      0 0 12px 4px rgba(255, 225, 77, 0.95),
+      0 0 24px 8px rgba(255, 225, 77, 0.5);
+  }
 }
 
 #bottom-content {
