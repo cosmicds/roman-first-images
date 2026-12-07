@@ -351,7 +351,7 @@
             <icon-button
               v-if="!hideUI && !barLayout"
               v-model="showImagePicker"
-              class="sheet-toggle"
+              :class="['sheet-toggle', { 'image-picker-highlight': onLastTourStep }]"
               :disabled="buttonDisabled('images')"
               icon="images"
               aria-label="Pick Another Image"
@@ -883,7 +883,7 @@
         />
         <icon-button
           :model-value="showImagePicker"
-          class="sheet-toggle"
+          :class="['sheet-toggle', { 'image-picker-highlight': onLastTourStep }]"
           :disabled="buttonDisabled('images')"
           icon="images"
           aria-label="Pick Another Image"
@@ -2597,6 +2597,15 @@ body {
   background-color: rgb(var(--v-theme-secondary));
   border-color: rgb(var(--v-theme-secondary));
   color: rgb(var(--v-theme-roman-dark-navy));
+}
+
+// the tour's last step points to the image picker: a glowing ring around its button
+#top-content .icon-wrapper.image-picker-highlight,
+#drawer-bar .icon-wrapper.image-picker-highlight {
+  box-shadow:
+    0 0 0 2px #ffe14d,
+    0 0 12px 4px rgba(255, 225, 77, 0.95),
+    0 0 24px 8px rgba(255, 225, 77, 0.5);
 }
 
 #bottom-content {
