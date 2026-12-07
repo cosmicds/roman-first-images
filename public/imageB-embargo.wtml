@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Folder Browseable="True"
+  Group="Explorer"
+  Name="Carina Nebula"
+  Searchable="True">
+  <Place Angle="0"
+    AngularSize="0"
+    Constellation="CAR"
+    DataSetType="Sky"
+    Dec="-58.582559643596305"
+    Magnitude="0"
+    Name="Carina Nebula"
+    Opacity="100"
+    RA="10.637580381464325"
+    Rotation="1.3940000000000006"
+    Thumbnail="http://localhost:8080/carina-embargo/thumb.jpg"
+    ZoomLevel="6.277268865943899">
+    <Description><![CDATA[
+<p>
+  The Carina Nebula is lit up by stars that recently formed within it, and darkened by dust clouds still busy forming new ones.
+  In this false color image, stars appear as points of light, and the colors filling the rest of the image are glowing gas and starlight scattered by dust.
+  New stars form in cold, dense gas, where gravity can overcome gas pressure. That gas is mixed with dust, which blocks blue light more than red, so star-forming regions look reddish, or completely dark where they are really dense.
+</p>
+<p>
+  The bright blue nebula in the center, ringed by a darker, redder color, is the "Gabriela Mistral Nebula," named for its resemblance to the profile of the Chilean poet and Nobel laureate.
+  Its hot hydrogen gas glows because of intense radiation from the young stars of the open cluster NGC 3324 within it. That radiation has also carved out a bubble in the surrounding gas, and material swept up around the bubble's rim appears to be collapsing to form a new generation of stars.
+</p>
+<p>
+  Towards the edge of the image is another young open cluster, the "Little Jewel Box" (NGC 3293): a small group of bright whitish-blue stars with a single orange-red one.
+  That star is V361 Carinae, a red supergiant. As the cluster's most massive star, it burned through the hydrogen in its core fastest, then swelled and cooled, turning red and making it stand out.
+</p>
+<p>
+  The Roman Space Telescope reveals the complex structure of this region in incredible detail, and will enable astronomers to study how clusters of stars evolve and shape their surroundings.
+</p>
+<p>
+  This false color image is created from multiple filters on the Roman Space Telescope.
+</p>
+  <ul>
+    <li>
+      Blue = F062 + F087
+    </li>
+    <li>
+      Green = F106 + F129
+    </li>
+    <li>
+      Red = F158 + F184 + F213
+    </li>
+  </ul>
+</p>
+    ]]></Description>
+    <ForegroundImageSet>
+      <ImageSet BandPass="Visible"
+        BaseDegreesPerTile="2.0024291911790444"
+        BaseTileLevel="0"
+        BottomsUp="False"
+        CenterX="159.55517998702"
+        CenterY="-58.576416003477"
+        DataSetType="Sky"
+        ElevationModel="False"
+        FileType=".png"
+        Generic="False"
+        Name="Gum 31 in the Carina Nebula"
+        Projection="Tan"
+        QuadTreeMap=""
+        Rotation="79.71775960115177"
+        Sparse="True"
+        StockSet="False"
+        TileLevels="8"
+        Url="https://data1.wwtassets.org/cosmicds-data/gum31/{1}/{3}/{3}_{2}.png"
+        WidthFactor="2">
+         <ThumbnailUrl>https://data1.wwtassets.org/cosmicds-data/gum31/thumb.jpg</ThumbnailUrl>
+      </ImageSet>
+    </ForegroundImageSet>
+  </Place>
+</Folder>

@@ -33,12 +33,12 @@ export const tourTitles = new Map<TourName, string>([
 
 // everything each tour needs, by name
 export const tourParts: Record<TourName, TourPart> = {
-  tourA: { wtmlFile: "./imageA-embargo.wtml", create: createTourA, objectsOfInterest: objectsOfInterestA, info: imageInfoA },
+  tourA: { wtmlFile: "./imageA-embargo.wtml", create: createTourA, objectsOfInterest: objectsOfInterestA, info: imageInfoA, unreleased: true },
   tourB: { wtmlFile: "./imageB-embargo.wtml", create: createTourB, objectsOfInterest: objectsOfInterestB, info: imageInfoB },
-  tourC: { wtmlFile: "./imageC-embargo.wtml", create: createTourC, objectsOfInterest: objectsOfInterestC, info: imageInfoC },
-  tourD: { wtmlFile: "./imageD-embargo.wtml", create: createTourD, objectsOfInterest: objectsOfInterestD, info: imageInfoD },
-  tourE: { wtmlFile: "./imageE-embargo.wtml", create: createTourE, objectsOfInterest: objectsOfInterestE, info: imageInfoE },
-  tourF: { wtmlFile: "./imageF-embargo.wtml", create: createTourF, objectsOfInterest: objectsOfInterestF, info: imageInfoF },
+  tourC: { wtmlFile: "./imageC-embargo.wtml", create: createTourC, objectsOfInterest: objectsOfInterestC, info: imageInfoC, unreleased: true },
+  tourD: { wtmlFile: "./imageD-embargo.wtml", create: createTourD, objectsOfInterest: objectsOfInterestD, info: imageInfoD, unreleased: true },
+  tourE: { wtmlFile: "./imageE-embargo.wtml", create: createTourE, objectsOfInterest: objectsOfInterestE, info: imageInfoE, unreleased: true },
+  tourF: { wtmlFile: "./imageF-embargo.wtml", create: createTourF, objectsOfInterest: objectsOfInterestF, info: imageInfoF, unreleased: true },
 };
 
 // tour names in display order, from tourOrder

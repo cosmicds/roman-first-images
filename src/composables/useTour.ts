@@ -59,6 +59,8 @@ export interface UseTourOptions<O extends BaseTourStepOptions & Partial<O>, S ex
   initialStep?: number;
   /** run the initial step's setup() as soon as the tour is created. Default: false */
   autostart?: boolean;
+  /** steps Next and Back pass over, checked as they're used (the dots and goToStep still go to them) */
+  skip?: (step: S) => boolean;
 }
 
 export interface BaseTourStepOptions {
@@ -72,6 +74,10 @@ export interface Tour<O extends BaseTourStepOptions & Partial<O>, S extends Base
   steps: S[];
   length: number;
   stepContent: Ref<S>;
+  /** no step after this one that Next would go to */
+  onLastStep: Ref<boolean>;
+  /** false for a step Next and Back pass over (UseTourOptions.skip), unless it's the current one: for the dots */
+  stepShown: (index: number) => boolean;
   goToStep: (step: number, options?: O) => Promise<void>;
   next: () => Promise<void>;
   previous: () => Promise<void>;
@@ -145,15 +151,33 @@ export function useTour<O extends BaseTourStepOptions & Partial<O>, S extends Ba
     runSetup(stepIndex.value, undefined);
   }
 
+  // the step Next (direction 1) or Back (-1) goes to from `from`, passing over skipped ones; -1 if there's none
+  function stepAfter(from: number, direction: 1 | -1): number {
+    for (let index = from + direction; index >= 0 && index < steps.length; index += direction) {
+      if (!options.skip?.(steps[index])) {
+        return index;
+      }
+    }
+    return -1;
+  }
+  const onLastStep = computed(() => stepAfter(stepIndex.value, 1) === -1);
+  function stepShown(index: number): boolean {
+    return index === stepIndex.value || !options.skip?.(steps[index]);
+  }
+
   async function next() {
-    if (stepIndex.value < steps.length - 1) {
-      stepIndex.value += 1;
+    const index = stepAfter(stepIndex.value, 1);
+    if (index !== -1) {
+      // passing over skipped steps is still Next, so the step's camera move plays (see runSetup)
+      pendingOptions = { instant: false } as O;
+      stepIndex.value = index;
     }
   }
 
   async function previous() {
-    if (stepIndex.value > 0) {
-      stepIndex.value -= 1;
+    const index = stepAfter(stepIndex.value, -1);
+    if (index !== -1) {
+      stepIndex.value = index;
     }
   }
 
@@ -163,6 +187,8 @@ export function useTour<O extends BaseTourStepOptions & Partial<O>, S extends Ba
     stepID,
     length,
     stepContent,
+    onLastStep,
+    stepShown,
     goToStep,
     previous,
     next,

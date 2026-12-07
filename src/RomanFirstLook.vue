@@ -121,6 +121,7 @@
             :color="accentColor2"
             hide-details
             density="compact"
+            @update:model-value="labelsChosen"
           ></v-checkbox>
           <v-checkbox
             v-model="showCircle"
@@ -295,10 +296,10 @@
               class="sheet-toggle"
               :disabled="buttonDisabled('tour')"
               icon="signs-post"
-              :aria-label="showTour && !showTextSheet && !exploring ? 'Close Tour' : 'Show Tour'"
+              :aria-label="tourComingSoon ? 'Tour coming soon' : showTour && !showTextSheet && !exploring ? 'Close Tour' : 'Show Tour'"
               :color="accentColor2"
               :focus-color="accentColor2"
-              :tooltip-text="showTour && !showTextSheet && !exploring ? 'Close Tour' : 'Show Tour'"
+              :tooltip-text="tourComingSoon ? 'Tour coming soon!' : showTour && !showTextSheet && !exploring ? 'Close Tour' : 'Show Tour'"
               tooltip-location="end"
               size="1x"
               @update:model-value="toggleTour"
@@ -839,12 +840,12 @@
             class="sheet-toggle"
             :disabled="buttonDisabled('tour')"
             icon="signs-post"
-            aria-label="Tour"
+            :aria-label="tourComingSoon ? 'Tour coming soon' : 'Tour'"
             :color="accentColor2"
             :focus-color="accentColor2"
-            tooltip-text="Tour"
+            tooltip-text="Tour coming soon!"
             tooltip-location="top"
-            :show-tooltip="false"
+            :show-tooltip="tourComingSoon"
             size="1x"
             @update:model-value="barTour"
           />
@@ -993,7 +994,7 @@ if (kiosk) {
 
 const store = engineStore();
 
-const { raRad, decRad, zoomDeg } = storeToRefs(store);
+const { foregroundImageset, raRad, decRad, zoomDeg } = storeToRefs(store);
 
 const keyboardControls = useWWTKeyboardControls(store);
 
@@ -1029,74 +1030,10 @@ const showSplashScreen = ref(searchParams.get("splash")?.toLowerCase() !== "fals
 const showWebGL2Warning = ref(false);
 
 // privacy & user experience //
-const STORY_NAME = "roman-first-look" as const;
+const STORY_NAME = "roman-first-images" as const;
 const CDS_API_KEY = import.meta.env.VITE_CDS_API_KEY ?? "";
 const gtagConsent = useGtagConsent(true);
 
-/** app tracking setup */
-const active = ref(false);
-const appTime = createTrackingTimer({ active });
-function resetTrackingData() {
-  appTime.reset();
-}
-function getTrackingData() {
-  console.log("getTrackingData called");
-  console.log("appTime.getTotalTime():", appTime.getTotalTime());
-  return {
-    app_time_ms: appTime.getTotalTime(),
-  };
-}
-
-const {
-  createUserEntry,
-  responseOptOut,
-  userID,
-  showDataCollectionOptOut,
-  showPrivacyPolicyInfo,
-  conditionalShowPrivacyDialog,
-} = usePrivacy({
-  apiKey: CDS_API_KEY,
-  optOutKey: `${STORY_NAME}:optOut`,
-  userIDKey: `${STORY_NAME}:userID`,
-  storyPath: `/${STORY_NAME}`,
-  resetData: resetTrackingData,
-  getData: getTrackingData,
-});
-
-watch(responseOptOut, (newVal) => {
-  if (newVal === false) {
-    gtagConsent.value = true;
-  } else if (newVal === true) {
-    gtagConsent.value = false;
-  }
-  if (newVal !== null) { // answered: the footer's Allow / Opt Out don't close it themselves
-    showDataCollectionOptOut.value = false;
-  }
-});
-
-watch(showDataCollectionOptOut, (isOpen, wasOpen) => {
-  // if we close it without answering, set responseOptOut to false (this is an opt out not an opt in)
-  if (wasOpen && !isOpen && responseOptOut.value === null) {
-    responseOptOut.value = false;
-  }
-});
-
-const {
-  showRating,
-  question,
-  dismiss: dismissRating,
-  optOut: optOutRating,
-  updateUserExperienceInfo,
-  initializePrompt,
-} = useUserExperienceRating({
-  storyPrefix: STORY_NAME,
-  uuid: userID,
-  apiKey: CDS_API_KEY,
-  responseOptOut,
-  timeout: 45_000,
-  questions: ["How do you like this app?"],
-  mixin: true,
-});
 
 // rating's timeout runs independently of the splash/privacy dialogs, so gate its visibility on both being done first
 const showRatingDialog = computed(() => showRating.value && !showSplashScreen.value && !showDataCollectionOptOut.value && !showImagePicker.value);
@@ -1268,6 +1205,10 @@ const startTour = !urlState.loadedFromUrl.value.includes("tour") || startingMode
 
 type Mode = number;
 const mode = ref<Mode>(startingMode ?? 0);
+const modeImages: ("A"|"B"|"C"|"D"|"E"|"F")[] = [];
+for (const [tour, index] of tourOrder) {
+  modeImages[index] = tour[4] as ("A"|"B"|"C"|"D"|"E"|"F");
+}
 const folder = computed(() => {
   const folder = new Folder();
   wtmls.forEach((wtml, index) => {
@@ -1289,6 +1230,11 @@ const showLabels = ref(true);
 let circleChosenByUser = false;
 function circleChosen() {
   circleChosenByUser = true;
+}
+// the visitor unticking the labels themselves (not a tour step): closing a tour then leaves them off
+let labelsOffByUser = false;
+function labelsChosen(on: boolean | null) {
+  labelsOffByUser = !on;
 }
 watch(showLabels, (on) => {
   if (on && !circleChosenByUser) {
@@ -1482,6 +1428,7 @@ import { copyPlace, zoomLevelForPlace } from "./wwt-hacks";
 // image's (see visitorMovedCamera)
 function goToImageFromMenu(index: Mode) {
   visitorMovedCamera.value = true;
+  updateTourImageTracking(index, mode.value);
   gotoMainImage(index, true);
 }
 
@@ -1543,6 +1490,7 @@ function handleSelection(item: Thumbnail, selection: ItemSelectionType) {
     const index = topLevelPlaces.indexOf(item);
     if (index !== -1) {
       setMainImage(index);
+      updateTourImageTracking(index, mode.value);
     }
 
     const instant = selection === "dblclick";
@@ -1651,7 +1599,8 @@ const drawerHasPanels = computed(() => showTextSheet.value || tourNotFloating.va
 const drawerShut = computed(() => drawerCollapsed.value || !drawerHasPanels.value);
 function expandDrawer() {
   drawerCollapsed.value = false;
-  if (!drawerHasPanels.value) {
+  // (not a tour that's greyed out: buttonDisabled, as for a tour still to come)
+  if (!drawerHasPanels.value && !buttonDisabled("tour")) {
     showTour.value = true;
   }
 }
@@ -1669,6 +1618,10 @@ function toggleDrawerCollapsed() {
 }
 // Tour: shows the tour, or with it showing turns it off. Over an object's card it goes back to the tour's step.
 function barTour() {
+  // a disabled button shouldn't reach here, but a touch browser can still deliver a long-press's click
+  if (buttonDisabled("tour")) {
+    return;
+  }
   const showing = !drawerCollapsed.value && !showTextSheet.value && !showImagePicker.value && showTour.value;
   showImagePicker.value = false;
   drawerCollapsed.value = false;
@@ -1805,6 +1758,7 @@ function onMove() {
   if (Number.isNaN(raRad.value) || Number.isNaN(decRad.value)) {
     return;
   }
+
   // of the images in view, the main one is the one whose center is nearest the center of the view
   let index = -1;
   let nearest = Infinity;
@@ -1852,7 +1806,7 @@ watch(showConstellations, (show: boolean) => {
   store.applySetting(["showConstellationFigures", show]);
   store.applySetting(["showConstellationLabels", show]);
 });
-watch(mode, (newMode: Mode) => {
+watch(mode, (newMode: Mode, oldMode: Mode) => {
   opacity.value = 100;
   const place = topLevelPlaces[newMode];
   const iset = place.get_studyImageset();
@@ -1860,6 +1814,24 @@ watch(mode, (newMode: Mode) => {
     store.setForegroundImageByName(iset.get_name());
   }
 });
+
+function updateTourImageTracking(newMode: Mode, oldMode: Mode) {
+  const oldImage = modeImages[oldMode];
+  const newImage = modeImages[newMode];
+
+  const tourTime = tourTimer.getTotalTime();
+  console.log(oldImage);
+  tourTimes[oldImage] = (tourTimes[oldImage] ?? 0) + tourTime;
+  tourTimer.reset();
+
+  const imageTime = imageTimer.getTotalTime();
+  imageTimes[oldImage] = (imageTimes[oldImage] ?? 0) + imageTime;
+  imageTimer.reset();
+
+  imageSelectedCounts[newImage] = (imageSelectedCounts[newImage] ?? 0) + 1;
+  console.log(imageTimes);
+}
+
 watch(opacity, store.setForegroundOpacity);
 
 // tour //
@@ -1887,8 +1859,12 @@ setComparisonsWtml(comparisonsWtml);
 
 const showTour = ref(false);
 const objectsOfInterest = orderedTourNames.map((name) => tourParts[name].objectsOfInterest);
+// a tour not released yet (TourPart.unreleased) is only its intro and where-next: Next and Back pass over the rest
 const tours = orderedTourNames.map((name, index) =>
-  useTour<TourStepOptions, TourSetup>({ steps: tourParts[name].create(wtmls[index]) }),
+  useTour<TourStepOptions, TourSetup>({
+    steps: tourParts[name].create(wtmls[index]),
+    skip: (step) => !!tourParts[name].unreleased && step.id !== "intro" && step.id !== "where-next",
+  }),
 );
 const currentTour = computed(() => tours[mode.value]);
 const currentObjectsOfInterest = computed(() => objectsOfInterest[mode.value] ?? []);
@@ -1897,6 +1873,130 @@ const currentTourTitle = computed(() => tourTitles.get(currentTourName.value) ??
 const currentImageInfo = computed(() => tourParts[currentTourName.value].info);
 const { height, width, smAndDown } = useDisplay();
 const resetBeforeNext = ref(false);
+
+/** app tracking setup */
+const active = ref(false);
+const appTime = createTrackingTimer({ active });
+const tourActive = computed(() => active.value && showTour.value && currentTour.value != null);
+const tourTimer = createTrackingTimer({ active: tourActive });
+const imageActive = computed(() => active.value && store.foregroundImageset !== null);
+const imageTimer = createTrackingTimer({ active: imageActive });
+
+type TrackingImage = typeof modeImages[number];
+type TrackingRecord<T> = Partial<Record<TrackingImage, T>>;
+let tourSteps: TrackingRecord<string[]> = {};
+if (currentTour.value && showTour.value) {
+  tourSteps[modeImages[mode.value]] = [currentTour.value.stepID.value];
+}
+let tourObjectsOfInterest: TrackingRecord<string[]> = {};
+let tourComparisonImages: TrackingRecord<string[]> = {};
+let tourTimes: TrackingRecord<number> = {};
+let imageTimes: TrackingRecord<number> = {};
+let imageSelectedCounts: TrackingRecord<number> = {};
+
+const tourStepIDs = tours.map(tour => tour.stepID);
+tourStepIDs.forEach((idRef, index) => {
+  watch(idRef, (newID: string) => {
+    const image = modeImages[index];
+    const steps = tourSteps[image];
+    if (steps != null) {
+      steps.push(newID);
+    } else {
+      tourSteps[image] = [newID];
+    }
+  });
+});
+
+function resetTrackingData() {
+  appTime.reset();
+  tourTimer.reset();
+  imageTimer.reset();
+  tourSteps = {};
+  tourObjectsOfInterest = {};
+  tourComparisonImages = {};
+  tourTimes = {};
+  imageTimes = {};
+  imageSelectedCounts = {};
+}
+
+function getTrackingData() {
+  console.log("getTrackingData called");
+  console.log("appTime.getTotalTime():", appTime.getTotalTime());
+  const data = {
+    app_time_ms: appTime.getTotalTime(),
+    initial_image: startingMode ?? 0,
+  };
+
+  updateTourImageTracking(mode.value, mode.value);
+
+  const empty = [];
+  for (const t of modeImages) {
+    const img = t.toLowerCase();
+    data[`tour_${img}_steps`] = tourSteps[t] ?? empty;
+    data[`tour_${img}_objects_of_interest`] = tourObjectsOfInterest[t] ?? empty;
+    data[`tour_${img}_comparison_images`] = tourComparisonImages[t] ?? empty;
+    data[`tour_${img}_time_ms`] = tourTimes[t] ?? 0;
+    data[`image_${img}_time_ms`] = imageTimes[t] ?? 0;
+    data[`image_${img}_selected_count`] = imageSelectedCounts[t] ?? 0;
+  }
+
+  return data;
+}
+
+const {
+  createUserEntry,
+  responseOptOut,
+  userID,
+  showDataCollectionOptOut,
+  showPrivacyPolicyInfo,
+  conditionalShowPrivacyDialog,
+} = usePrivacy({
+  apiKey: CDS_API_KEY,
+  optOutKey: `${STORY_NAME}:optOut`,
+  userIDKey: `${STORY_NAME}:userID`,
+  storyPath: `/${STORY_NAME}`,
+  resetData: resetTrackingData,
+  getData: getTrackingData,
+});
+
+watch(responseOptOut, (newVal) => {
+  if (newVal === false) {
+    gtagConsent.value = true;
+  } else if (newVal === true) {
+    gtagConsent.value = false;
+  }
+  if (newVal !== null) { // answered: the footer's Allow / Opt Out don't close it themselves
+    showDataCollectionOptOut.value = false;
+  }
+});
+
+watch(showDataCollectionOptOut, (isOpen, wasOpen) => {
+  // if we close it without answering, set responseOptOut to false (this is an opt out not an opt in)
+  if (wasOpen && !isOpen && responseOptOut.value === null) {
+    responseOptOut.value = false;
+  }
+});
+
+const {
+  showRating,
+  question,
+  dismiss: dismissRating,
+  optOut: optOutRating,
+  updateUserExperienceInfo,
+  initializePrompt,
+} = useUserExperienceRating({
+  storyPrefix: STORY_NAME,
+  uuid: userID,
+  apiKey: CDS_API_KEY,
+  responseOptOut,
+  timeout: 45_000,
+  questions: ["How do you like this app?"],
+  mixin: true,
+});
+
+
+
+
 // The visitor moving the image out of view closes the tour; a tour step's own camera move never does, even one
 // that looks away from the image. So this tracks who moved the camera last: set when the visitor presses or
 // scrolls on the sky (on the WorldWideTelescope element), presses one of WWT's keyboard pan/zoom keys, or sends the
@@ -1951,7 +2051,7 @@ const tourNotFloating = computed(
 );
 const tourFloating = computed(() => showTour.value && !showTextSheet.value && isRoomyLandscape.value);
 
-// reset tour related settings that need to be cleared at the start of a tour 
+// reset tour related settings that need to be cleared at the start of a tour
 function resetForTour() {
   showSlider.value = false;
   showOptions.value = false;
@@ -1980,20 +2080,31 @@ watch(showTour, (open) => {
       visitorMovedCamera.value = false;
       // the tour starts fresh, then its step sets itself up (and the settings watcher applies what the step declares)
       resetForTour();
-      currentTour.value?.goToStep(currentTour.value.stepIndex.value, {
+      // after an image switch its tour starts from the intro
+      const step = restartTour ? 0 : (currentTour.value?.stepIndex.value ?? 0);
+      restartTour = false;
+      currentTour.value?.goToStep(step, {
         force: true,
         // step 0 opens the tour, so it plays out; any later step snaps to where it ends
-        instant: currentTour.value.stepIndex.value !== 0,
+        instant: step !== 0,
       });
     }
   } else {
     cleanupTour();
+    // the camera stays where it is, and the labels come back (unless the visitor turned them off)
     cancelMove();
+    if (!labelsOffByUser) {
+      showLabels.value = true;
+    }
   }
 });
 
 // the tour button toggles whether the tour is showing: the info sheet hides the tour, so with it open the tour is "off" and the button closes the sheet and turns the tour on
 function toggleTour() {
+  // as barTour
+  if (buttonDisabled("tour")) {
+    return;
+  }
   if (showTextSheet.value) {
     sheet.value = null;
     showTour.value = true;
@@ -2016,7 +2127,18 @@ function objectComparisons(object: ObjectOfInterest | null) {
   return Array.isArray(keys) ? keys : [keys];
 }
 const selectedObjectComparisons = computed(() => objectComparisons(selectedObject.value));
-watch(selectedObject, updateCircle);
+watch(selectedObject, (object: ObjectOfInterest | null) => {
+  if (object != null) {
+    const image = modeImages[mode.value];
+    const objects = tourObjectsOfInterest[image];
+    if (objects) {
+      objects.push(object.name);
+    } else {
+      tourObjectsOfInterest[image] = [object.name];
+    }
+  }
+  updateCircle(object);
+});
 
 
 // an object clicked while the tour is closed opens on its own, with no way back into the tour
@@ -2101,7 +2223,7 @@ function closeSheet() {
 // the tour's last step (not a page over it): Close takes Next's place
 const onLastTourStep = computed(() => {
   const tour = currentTour.value;
-  return !!tour && !onPage.value && tour.stepIndex.value === tour.steps.length - 1;
+  return !!tour && !onPage.value && tour.onLastStep.value;
 });
 
 // on a card over the step the bottom row has nothing in it
@@ -2216,6 +2338,16 @@ watch(shownComparison, (key, oldKey) => {
     sliderBottom.value = ROMAN;
   } else if (!key && !contextComparisons.value.length) {
     sliderBottom.value = sliderLeftStart.value;
+  }
+
+  if (key != null) {
+    const image = modeImages[mode.value];
+    const comparisons = tourComparisonImages[image];
+    if (comparisons != null) {
+      comparisons.push(key);
+    } else {
+      tourComparisonImages[image] = [key];
+    }
   }
 });
 
@@ -2360,7 +2492,12 @@ const generalInfoOpen = computed(() => showTextSheet.value && infoSheetTab.value
 const disabledButtons = computed<DockButton[]>(() =>
   showTour.value && !exploring.value ? (currentTour.value?.stepContent.value.disabledButtons ?? []) : [],
 );
+// the current image's tour isn't released yet (TourPart.unreleased): its Tour buttons are greyed out, "Coming soon!"
+const tourComingSoon = computed(() => !!tourParts[orderedTourNames[mode.value]]?.unreleased);
 function buttonDisabled(button: DockButton) {
+  if (button === "tour" && tourComingSoon.value) {
+    return true;
+  }
   return disabledButtons.value.includes(button);
 }
 
@@ -2474,6 +2611,8 @@ watch(showImagePicker, (open) => {
 const pickerGlow = computed(() => showTour.value && onLastTourStep.value && !pickerGlowDone.value);
 
 
+// set by switching images: the new image's tour starts from its intro whenever it next opens
+let restartTour = false;
 function pickImage(index: number) {
   showImagePicker.value = false;
   selectedObject.value = null;
@@ -2481,11 +2620,18 @@ function pickImage(index: number) {
   // picking an image doesn't start its tour; the tour button does, so that's the visitor's choice (and not every
   // image may have a tour). Any open tour closes, and the camera flies to the image as clicking its label does
   showTour.value = false;
-  const place = topLevelPlaces[index];
-  if (place) {
-    handleSelection(place, "click");
-  }
+  // and what the last tour's steps put up (the controls box, the slider, the fields of view) goes too
+  resetForTour();
   mode.value = index;
+  // its tour starts from the intro when the tour button next opens it
+  restartTour = true;
+  // the flight waits for the close above to run: it stops the camera (cancelMove), which would stop this too
+  nextTick(() => {
+    const place = topLevelPlaces[index];
+    if (place) {
+      handleSelection(place, "click");
+    }
+  });
 }
 
 const pointerDown = ref(false);

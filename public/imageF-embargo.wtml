@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Folder Name=""
+  Group="Explorer"
+  Searchable="True"
+  Type="Sky"
+  Browseable="True">
+  <Place Name="Our Galactic Center"
+    DataSetType="Sky"
+    RA="17.80121190335984"
+    Dec="-29.00081105907181"
+    Constellation="SGR"
+    Classification="Galaxy"
+    Magnitude="0"
+    Distance="0"
+    AngularSize="0"
+    ZoomLevel="21.370631447188956"
+    Rotation="2.1040000000000014"
+    Angle="0"
+    Opacity="100"
+    Target="Undefined"
+    ViewTarget="0, 0, 0"
+    TargetReferenceFrame="">
+    <Description><![CDATA[
+<p>
+  Roman's giant mosaic of our Milky Way's "Galactic Center" combines 28 pointings of its Wide Field Instrument camera. The image contains 10 billion pixels — more than one pixel for every human on Earth! — and 300 million distinct stars.
+</p>
+<p>
+  Amidst these stars lies Sagittarius A*, the supermassive black hole at the heart of our galaxy. Roman will return over and over to this region to track how stars move around the black hole.
+</p>
+<p>
+  Fun fact: astronomers map the Milky Way using a grid, like latitude and longitude on Earth, whose zero point is meant to mark the center of the galaxy. But the black hole isn't exactly there! The grid was set in 1958, 16 years before Sagittarius A* was discovered, and its zero point misses the black hole by about one-seventh the width of the full Moon.
+</p>
+<p>
+  Roman's repeated observations of this part of the sky will also reveal planets around other stars. Some will be found when a planet passes in front of its star and slightly dims its light. Others will be found when a star and its planet pass in front of a more distant star, and their gravity briefly brightens it.
+</p> 
+<ul>
+  <li>
+    Blue = F062 + F106
+  </li>
+  <li>
+    Green = F158
+  </li>
+  <li>
+    Red = F184 + F213
+  </li>
+</ul> 
+    ]]></Description>
+    <ImageSet BandPass="Visible" BaseDegreesPerTile="4.004977777778363" BaseTileLevel="0" BottomsUp="False" CenterX="269.012781144" CenterY="-28.4497401326" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="Milky Way Galactic Center" OffsetX="-1.31589027777797" OffsetY="-1.280048611111298" Projection="Tan" QuadTreeMap="" Rotation="119.56351499999981" Sparse="True" StockSet="False" TileLevels="9" Url="https://data1.wwtassets.org/cosmicds-data/galacticcenter/{1}/{3}/{3}_{2}.png" WidthFactor="2">
+        <Credits>Space Telescope Science Institute Office of Public Outreach</Credits>
+        <Description>{"shape": [107819, 97501, 3]}</Description>
+        <ThumbnailUrl>https://data1.wwtassets.org/cosmicds-data/galacticcenter/thumb.jpg</ThumbnailUrl>
+      </ImageSet>
+  </Place>
+</Folder>

@@ -73,6 +73,8 @@ export interface TourPart {
   objectsOfInterest: ObjectOfInterest[];
   /** the Tell Me More write-up for this tour's image */
   info?: ImageInfo;
+  /** not released yet: its tour is only its intro and where-next steps (its image and objects are all there) */
+  unreleased?: boolean;
 }
 
 /** one tour step's text */

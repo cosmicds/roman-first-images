@@ -189,7 +189,7 @@ export const objectsOfInterestC: ObjectOfInterest[] = [
     description: "Globular clusters are some of the oldest known objects in the universe. How many others can you find?"
   },
   {
-    name: "Spiral Shaped Nebular",
+    name: "Spiral Shaped Nebula",
     "view": { "raDeg": 79.6626524917873, "decDeg": -69.24385251926991, "zoomDeg": 1.646526570527905, "rollDeg": 0 },
     comparisons: ["tourC-1"],
     description: "This spiral shaped nebula is called N119. How the nebular got its shape is not well understood.",

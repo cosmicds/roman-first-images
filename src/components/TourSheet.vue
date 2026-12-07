@@ -96,6 +96,7 @@
           >
             <template #item="{index}">
               <button
+                v-if="stepShown(index)"
                 :class="['tour-dot', { 'tour-dot-active': index === stepIndex }]"
                 @click="() => goToStep(index)"
               >
@@ -172,7 +173,7 @@ const props = withDefaults(defineProps<ModifiedProps<O,S>>(), {
   resetBeforeNext: false,
 });
 
-const { stepIndex, stepContent, steps } = props.tour;
+const { stepIndex, stepContent, steps, stepShown } = props.tour;
 
 const cssVars = computed(() => ({
   "--accent-color": props.accentColor,
