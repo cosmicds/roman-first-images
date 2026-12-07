@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Folder Name=""
+  Group="Explorer"
+  Searchable="True"
+  Type="Sky"
+  Browseable="True">
+
+  <Place Name="Large Magellanic Cloud"
+    DataSetType="Sky"
+    RA="5.3553593352970275"
+    Dec="-69.50218219267946"
+    Constellation="DOR"
+    Classification="Galaxy"
+    Magnitude="0"
+    Distance="0"
+    AngularSize="0"
+    ZoomLevel="7.2783928147947545"
+    Rotation="1.4277267000000033"
+    Angle="0"
+    Opacity="100"
+    Target="Undefined"
+    ViewTarget="0, 0, 0"
+    TargetReferenceFrame="">
+    <Description><![CDATA[
+   <p>
+  The Large Magellanic Cloud (LMC) is a small galaxy orbiting the Milky Way.
+  It is about 160,000 light-years away, and about 30,000 light-years across. Often called an irregular galaxy, it actually has a central bar and a single spiral arm.
+  Bright in the southern sky, it has been seen since prehistory,
+  while its earliest written mention comes from the 964 CE "Book of Fixed Stars" by famed Persian astronomer Abd al-Rahman al-Sufi.
+</p>
+<p>
+  The Large Magellanic Cloud provides views of the entire lifecycle of stars, from stellar birth in the Tarantula Nebula, to stellar death as seen with supernova SN 1987A.
+</p>
+<p>
+  The Roman image shown here cuts across the bar of the LMC, revealing a sea of stars, gaseous nebulae, clusters, and stellar remnants.
+</p>
+<p>
+  This false color image is created from multiple filters on the Roman Space Telescope.
+</p>
+<ul>
+  <li>
+    Blue = F062
+  </li>
+  <li>
+    Cyan = F087 + F106
+  </li>
+  <li>
+    Green = F146 + F158
+  </li>
+  <li>
+    Orange = F184
+  </li>
+  <li>
+    Red =  F213
+  </li>
+</ul>
+    ]]></Description>
+    <ImageSet BandPass="Visible"
+      BaseDegreesPerTile="2.0024911248169066"
+      BaseTileLevel="0"
+      BottomsUp="False"
+      CenterX="80.33782381596"
+      CenterY="-69.506665244502"
+      DataSetType="Sky"
+      ElevationModel="False"
+      FileType=".png"
+      Generic="False"
+      Name="Large Magellanic Cloud"
+      OffsetX="1.527779483655477e-05"
+      OffsetY="-1.527779483655477e-05"
+      Projection="Tan"
+      QuadTreeMap=""
+      Rotation="82.14281753744582"
+      Sparse="True"
+      StockSet="False"
+      TileLevels="8"
+      Url="https://wwtfiles.blob.core.windows.net/cosmicds-data/lmcbar/{1}/{3}/{3}_{2}.png"
+      WidthFactor="2">
+      <ThumbnailUrl>https://wwtfiles.blob.core.windows.net/cosmicds-data/lmcbar/thumb.jpg</ThumbnailUrl>
+    </ImageSet>
+  </Place>
+</Folder>

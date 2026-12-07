@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Folder Name=""
+  Group="Explorer"
+  Searchable="True"
+  Type="Sky"
+  Browseable="True">
+
+  <Place Name="Giant Lenticular Galaxy"
+    DataSetType="Sky"
+    RA="3.3782098835176093"
+    Dec="-37.20850639195233"
+    Constellation="FOR"
+    Classification="Galaxy"
+    Magnitude="0"
+    Distance="0"
+    AngularSize="0"
+    ZoomLevel="4.2943240728802605"
+    Rotation="-1.0010000000000026"
+    Angle="0"
+    Opacity="100"
+    Target="Undefined"
+    ViewTarget="0, 0, 0"
+    TargetReferenceFrame="">
+    <Description><![CDATA[
+<p>
+  What is a lenticular galaxy, you might ask? It is a pancake-shaped galaxy with a central bulge, like a spiral galaxy, but without spiral arms that are forming new stars. This galaxy, NGC 1316, is a peculiar one: its smooth, round glow looks so much like an elliptical galaxy that astronomers still describe it both ways.
+</p>
+<p>
+  NGC 1316 lies about 60 million light-years away, on the outskirts of the Fornax cluster of galaxies. Its dark dust lanes, and the faint shells and loops of stars around it, are leftovers from collisions: NGC 1316 swallowed one or more gas-rich galaxies within the last few billion years.
+</p>
+<p>
+  Gas from those mergers may also have fed the black hole at the center of NGC 1316, which powers giant lobes seen in radio light, extending well beyond the size of the galaxy itself. Known as Fornax A, they are one of the brightest radio sources in the sky.
+</p>
+<p>
+  This false color image is created from multiple filters on the Roman Space Telescope.
+</p>
+<ul>
+  <li>
+    Blue = F062
+  </li>
+  <li>
+    Green = F158
+  </li>
+  <li>
+    Red = F213
+  </li>
+  <li>
+    Luminosity = F146
+  </li>
+</ul>
+    ]]></Description>
+    <ImageSet BandPass="Visible" BaseDegreesPerTile="1.001244654315546" BaseTileLevel="0" BottomsUp="False" CenterX="50.681674558976" CenterY="-37.247199598191" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="Giant Lenticular Galaxy" OffsetX="1.5277780980156647e-05" Projection="Tan" QuadTreeMap="" Rotation="-57.02596112803168" Sparse="True" StockSet="False" TileLevels="7" Url="https://wwtfiles.blob.core.windows.net/cosmicds-data/fornaxa/{1}/{3}/{3}_{2}.png" WidthFactor="2">
+        <ThumbnailUrl>https://wwtfiles.blob.core.windows.net/cosmicds-data/fornaxa/thumb.jpg</ThumbnailUrl>
+      </ImageSet>
+  </Place>
+
+</Folder>

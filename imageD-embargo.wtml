@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Folder Browseable="True"
+  Group="Explorer"
+  Name="Great Orion Nebula"
+  Searchable="True">
+  <Place Angle="0"
+    AngularSize="0"
+    Constellation="ORI"
+    DataSetType="Sky"
+    Dec="-5.412629345135466"
+    Magnitude="0"
+    Name="Great Orion Nebula"
+    Opacity="100"
+    RA="5.590318862801603"
+    Rotation="0.5270000000000005"
+    Thumbnail="http://localhost:8080/orion-embargo/thumb.jpg"
+    ZoomLevel="11.125135577747752">
+    <Description><![CDATA[
+<p>
+  The Orion Nebula is a bright nebula located in the constellation of Orion and is visible to the naked eye.
+  It is one of the most studied and photographed objects in the night sky. Of all the places in the Milky Way where massive stars are forming, it is the nearest to the Sun, and is home to the Orion Nebula Cluster, which contains many young stars and protostars.
+  The Orion Nebula is about 1,300 light-years from Earth and has a diameter of about 25 light-years.
+</p>
+<p>
+  In this image, Roman can see star formation from the scale of single protostars to the scale of an entire cluster. Zooming in and panning around,
+  you can find dark disks around young stars, which are likely precursors of new planetary systems. You can also find deeply embedded protostars excavating their surroundings, and the bright stars that illuminate the nebula.
+  Roman's sensitivity to near-infrared light allows it to peer through the dust in much of the nebula to the stars and galaxies behind.
+</p>
+<p>
+  Roman will enable astronomers to study star formation in unprecedented detail and completeness. Not limited to the center of star-forming regions,
+  and looking deeper and redder than Hubble, astronomers will be able to find more complete samples of young stars. The ability to peer through the cluster's dust will enable new 3D maps of the cluster, its dense gas and surroundings.
+</p>
+<p>
+  This false color image is created from multiple filters on the Roman Space Telescope.
+</p>
+<ul>
+  <li>
+    Blue = F062
+  </li>
+  <li>
+    Green = F106
+  </li>
+  <li>
+    Red = F213
+  </li>
+  <li>
+    Luminosity = F146
+  </li>
+</ul>
+    ]]></Description>
+    <ForegroundImageSet>
+      <ImageSet BandPass="Visible"
+        BaseDegreesPerTile="2.0022197167034412"
+        BaseTileLevel="0"
+        BottomsUp="False"
+        CenterX="83.854711767127"
+        CenterY="-5.4165547980258"
+        DataSetType="Sky"
+        ElevationModel="False"
+        FileType=".png"
+        Generic="False"
+        Name="Great Orion Nebula"
+        Projection="Tan"
+        QuadTreeMap=""
+        Rotation="29.888635518427844"
+        Sparse="True"
+        StockSet="False"
+        TileLevels="8"
+        Url="https://wwtfiles.blob.core.windows.net/cosmicds-data/orionnebula/{1}/{3}/{3}_{2}.png"
+        WidthFactor="2">
+        <ThumbnailUrl>https://wwtfiles.blob.core.windows.net/cosmicds-data/orionnebula/thumb.jpg</ThumbnailUrl>
+      </ImageSet>
+    </ForegroundImageSet>
+  </Place>
+</Folder>
