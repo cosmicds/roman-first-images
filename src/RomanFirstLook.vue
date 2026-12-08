@@ -1313,6 +1313,7 @@ onMounted(() => {
     // window.addEventListener('contextmenu', function(event) {
     //   event.stopImmediatePropagation();
     // }, true);
+    store.applySetting(["renderForegroundSmooth", false]);
 
     Promise.all(wtmls.map((wtml) => wtml.ready))
       .then(() => {
