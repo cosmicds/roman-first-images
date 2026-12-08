@@ -48,10 +48,29 @@
     Luminosity = F146
   </li>
 </ul>
-    ]]></Description>
-    <ImageSet BandPass="Visible" BaseDegreesPerTile="1.001244654315546" BaseTileLevel="0" BottomsUp="False" CenterX="50.681674558976" CenterY="-37.247199598191" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="Giant Lenticular Galaxy" OffsetX="1.5277780980156647e-05" Projection="Tan" QuadTreeMap="" Rotation="-57.02596112803168" Sparse="True" StockSet="False" TileLevels="7" Url="https://data1.wwtassets.org/cosmicds-data/fornaxa/{1}/{3}/{3}_{2}.png" WidthFactor="2">
-        <ThumbnailUrl>https://data1.wwtassets.org/cosmicds-data/fornaxa/thumb.jpg</ThumbnailUrl>
-      </ImageSet>
+    ]]>    </Description>
+    <ImageSet BandPass="Visible"
+      BaseDegreesPerTile="1.001244654315546"
+      BaseTileLevel="0"
+      BottomsUp="False"
+      CenterX="50.6809438797683"
+      CenterY="-37.2463478758266"
+      DataSetType="Sky"
+      ElevationModel="False"
+      FileType=".png"
+      Generic="False"
+      Name="Giant Lenticular Galaxy"
+      OffsetX="1.5277780980156647e-05"
+      Projection="Tan"
+      QuadTreeMap=""
+      Rotation="-57.02596112803168"
+      Sparse="True"
+      StockSet="False"
+      TileLevels="7"
+      Url="https://data1.wwtassets.org/cosmicds-data/fornaxa/{1}/{3}/{3}_{2}.png"
+      WidthFactor="2">
+      <ThumbnailUrl>https://data1.wwtassets.org/cosmicds-data/fornaxa/thumb.jpg</ThumbnailUrl>
+    </ImageSet>
   </Place>
 
 </Folder>
