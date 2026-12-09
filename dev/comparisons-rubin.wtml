@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Folder Name="spoofs" Group="Explorer" Searchable="True" Type="Sky" Browseable="True">
+<Place Name="Messier 49 [hubble]" DataSetType="Sky" RA="12.496317314799995" Dec="8.00052177715" Constellation="VIR" Classification="Galaxy" Magnitude="0" Distance="0" AngularSize="0" ZoomLevel="0.227501222425395" Rotation="0" Angle="0" Opacity="100" Target="Undefined" ViewTarget="0, 0, 0" TargetReferenceFrame="">
+  <Description><![CDATA[]]>  </Description>
+  <ImageSet Generic="false" DataSetType="Sky" BandPass="Visible" Name="Messier 49 [hubble]" Url="http://wwtfiles.blob.core.windows.net/vamp/Hubble-potw1911aL{1}X{2}Y{3}.png" DemUrl="" BaseTileLevel="0" TileLevels="4" BaseDegreesPerTile="0.0568753056063488" FileType=".png" BottomsUp="false" Projection="Tangent" QuadTreeMap="" CenterX="187.444759722" CenterY="8.00052177715" OffsetX="0" OffsetY="0" Rotation="114.7" Sparse="true" ElevationModel="false" StockSet="false" WidthFactor="1" MeanRadius="0" ReferenceFrame="">
+    <ThumbnailUrl>http://wwtfiles.blob.core.windows.net/vamp/thumb-Hubble-potw1911a.jpg    </ThumbnailUrl>
+  </ImageSet>
+</Place>
+
+<Place Name="NGC 4535 [jwst]" DataSetType="Sky" RA="12.572271397156477" Dec="8.196824405746257" Constellation="VIR" Classification="Galaxy" Magnitude="0" Distance="0" AngularSize="0" ZoomLevel="0.33340857133165147" Rotation="0" Angle="0" Opacity="100" Target="Undefined" ViewTarget="0, 0, 0" TargetReferenceFrame="">
+  <Description><![CDATA[]]>  </Description>
+  <ImageSet Generic="false" DataSetType="Sky" BandPass="0" Name="NGC 4535 [jwst]" Url="http://data1.wwtassets.org/packages/2024/01_jwst/weic2403r/{1}/{3}/{3}_{2}.png" DemUrl="" BaseTileLevel="0" TileLevels="3" BaseDegreesPerTile="0.035817662485297906" FileType=".png" BottomsUp="false" Projection="Tangent" QuadTreeMap="" CenterX="188.58407675057" CenterY="8.1968134487863" OffsetX="0.000017489093010399368" OffsetY="0" Rotation="17.375858627041268" Sparse="true" ElevationModel="false" StockSet="false" WidthFactor="2" MeanRadius="0" ReferenceFrame="">
+    <ThumbnailUrl>http://data1.wwtassets.org/packages/2024/01_jwst/weic2403r/thumb.jpg    </ThumbnailUrl>
+  </ImageSet>
+</Place>
+
+<Place Name="A Galactic Illusion [noao]" DataSetType="Sky" RA="12.448234685323527" Dec="8.911823465789668" Constellation="VIR" Classification="Galaxy" Magnitude="0" Distance="0" AngularSize="0" ZoomLevel="4.120792936725846" Rotation="0" Angle="0" Opacity="100" Target="Undefined" ViewTarget="0, 0, 0" TargetReferenceFrame="">
+  <Description><![CDATA[A wide shot of this Image of the Week captures both NGC 4410 and NGC 4411. In the center of the image, NGC 4411 is a serene pair of spiral galaxies in a deceptive union. Though the companions are thought to be right next to each other — both at a distance of about 50 million light-years from us — they don’t show signs of interaction, such as distorted arms. The pair NGC4411b (left) and NCG 4411a (right) were captured by the Dark Energy Camera (DECam) which was built by the Department of Energy and mounted on the prime focus of Víctor M. Blanco 4-meter Telescope at the U.S. National Science Foundation Cerro Tololo Inter-American Observatory (CTIO), a Program of NSF NOIRLab, in Chile. NGC 4411a is a particularly satisfying galaxy to observe because of its distinct and symmetrical spiral arms that swirl more than 360 degrees around its core. If the galaxies of NGC 4411 were interacting, they would look more intertwined, like NGC 4410, above them in this image. The four interacting galaxies of that system are connected by tidal bridges, created by the gravity of each galaxy pulling on the others in the system. This image was captured as part of the DESI Legacy Imaging Surveys, which was conducted to identify targets for the Dark Energy Spectroscopic Instrument (DESI) operations.]]>  </Description>
+  <ImageSet Generic="false" DataSetType="Sky" BandPass="Visible" Name="A Galactic Illusion [noao]" Url="https://data1.wwtassets.org/feeds/noirlab/iotw2421b/L{1}X{2}Y{3}.png" DemUrl="" BaseTileLevel="0" TileLevels="6" BaseDegreesPerTile="1.1924202223820521" FileType=".png" BottomsUp="false" Projection="Tangent" QuadTreeMap="" CenterX="186.723520198" CenterY="8.91175068628" OffsetX="0.00003638872510005728" OffsetY="0.00003638977729437415" Rotation="0.06366090087425391" Sparse="true" ElevationModel="false" StockSet="false" WidthFactor="2" MeanRadius="0" ReferenceFrame="">
+    <ThumbnailUrl>https://data1.wwtassets.org/feeds/noirlab/iotw2421b/thumb.jpg    </ThumbnailUrl>
+  </ImageSet>
+</Place>
+
+</Folder>
