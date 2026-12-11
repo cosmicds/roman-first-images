@@ -4,8 +4,8 @@
 import { Place, CameraParameters, RenderContext, Tile, WWTControl } from "@wwtelescope/engine";
 import { Classification, ImageSetType, SolarSystemObjects } from "@wwtelescope/engine-types";
 import { engineStore } from "@wwtelescope/engine-pinia";
-import { D2R, R2D } from "@wwtelescope/astro";
-import type { MainImageFit, View } from "./tour/tourActions";
+import { D2R, R2D, distance } from "@wwtelescope/astro";
+import type { MainImageFit, ObjectOfInterest, View } from "./tour/tourActions";
 
 declare global {
   interface Window {
@@ -235,4 +235,68 @@ export function zoomLevelForView(view: Pick<View, "zoomDeg" | "widthDeg" | "port
 
 export function viewForOrientation(view: View): View {
   return { ...view, zoomDeg: zoomLevelForView(view) };
+}
+
+function wwtSmallestFov() {
+  const renderContext = WWTControl.singleton.renderContext;
+  const fovH = renderContext.get_fovAngle();
+  const fovW = fovH * renderContext.width / renderContext.height;
+  return Math.min(fovW, fovH);
+}
+
+function wwtFovH() {
+  return WWTControl.singleton.renderContext.get_fovAngle();
+}
+
+function wwtFovW() {
+  const renderContext = WWTControl.singleton.renderContext;
+  return renderContext.get_fovAngle() * renderContext.width / renderContext.height;
+}
+
+function wwtLargestFov() {
+  const renderContext = WWTControl.singleton.renderContext;
+  const fovH = renderContext.get_fovAngle();
+  const fovW = fovH * renderContext.width / renderContext.height;
+  return Math.max(fovW, fovH);
+}
+
+function pointInXY(raDeg: number, decDeg: number): [boolean, boolean] {
+  const store = engineStore();
+  const renderContext = WWTControl.singleton.renderContext;
+  const centerScreen = store.findScreenPointForRADec({ ra: raDeg, dec: decDeg });
+  const inX = centerScreen.x >= 0 && centerScreen.x <= renderContext.width;
+  const inY = centerScreen.y >= 0 && centerScreen.y <= renderContext.height;
+  return [inX, inY];
+}
+
+export function inView(raDeg: number, decDeg: number, radius: number, paddingFactor=1.25): boolean {
+  const store = engineStore();
+
+  const [inX, inY] = pointInXY(raDeg, decDeg);
+  if (inX && inY) {
+    return true;
+  }
+
+  const dist = R2D * distance(store.raRad, store.decRad, raDeg * D2R, decDeg * D2R);
+  const fov = !(inX || inY) ? wwtLargestFov() : (inX ? wwtFovH() : wwtFovW());
+
+  return dist < Math.max(2 * radius, fov);
+}
+
+export function placeInView(place: Place, paddingFactor=1.25): boolean {
+  const radius = place.get_zoomLevel() / 12;
+  return inView(place.get_RA() * 15, place.get_dec(), radius, paddingFactor);
+}
+
+export function objectInView(object: ObjectOfInterest, paddingFactor=1.25): boolean {
+  let radius = 0;
+  if (object.labelRadius) { radius = 1.6 * object.labelRadius; }
+  if (object.radius) { radius = Math.max(radius, object.radius); }
+  if (radius == 0) {
+    radius = Math.max(radius, object.view.zoomDeg / 12);
+    if (object.view.widthDeg) { radius = Math.max(radius, object.view.widthDeg / 12); }
+  }
+  radius *= paddingFactor;
+
+  return inView(object.view.raDeg, object.view.decDeg, radius, paddingFactor);
 }

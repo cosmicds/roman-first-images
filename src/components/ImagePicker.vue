@@ -7,14 +7,20 @@ const props = withDefaults(defineProps<{
   current?: number;
   /** show the X; without it, the caller closes the picker some other way (or on a choice). Default: true */
   closable?: boolean;
+  /** index of the image just picked, highlighted while the picker closes, so the click shows at once */
+  picked?: number | null;
 }>(), {
   imageUrls: undefined,
   current: undefined,
   closable: true,
+  picked: null,
 });
 
 const emit = defineEmits<{
   select: [index: number];
+  /** a double-click: go to the image instantly. Its two clicks have already sent `select` (the picker is still
+      fading out when the second lands), so this only needs to cut the flight short */
+  jump: [index: number];
   close: [];
 }>();
 
@@ -51,12 +57,14 @@ function getUrl(index: number) {
       :class="[
         'image-picker-button',
         `div${index+1}`,
-        index === current ? 'image-picker-current' : 'image-picker-not-current'
+        index === current ? 'image-picker-current' : 'image-picker-not-current',
+        { 'image-picker-picked': index === picked }
       ]"
       :style="{
         '--image-url': `url(${getUrl(index)})`
       }"
       @click="emit('select', index)"
+      @dblclick="emit('jump', index)"
     >
       <div class="image-picker-image"></div>
       <span>{{ label }}</span>
@@ -213,6 +221,17 @@ button.image-picker-button {
 .image-picker-button:focus-visible {
   outline: 3px solid white;
   outline-offset: 2px;
+}
+
+/* the tile just clicked, while the picker stays up a moment before closing: the splash buttons' light cyan, set off
+   from the white keyboard-focus ring */
+.image-picker-button.image-picker-picked {
+  outline: 3px solid rgb(var(--v-theme-roman-light-cyan));
+  outline-offset: 2px;
+}
+
+.image-picker-picked .image-picker-image {
+  filter: brightness(1.2);
 }
 
 /* the image fills the tile, behind the label strip */
