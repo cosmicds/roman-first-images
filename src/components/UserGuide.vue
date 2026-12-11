@@ -160,7 +160,7 @@
         <ul class="text-list">
           <li v-if="imagesLoaded.every((loaded) => loaded)">
             <strong>{{ touchscreen ? "Tap " : "Click " }}</strong>
-             <font-awesome-icon
+            <font-awesome-icon
               class="button-icon"
               icon="images"
               title="Pick Image"
@@ -234,11 +234,11 @@
     <v-row>
       <v-col cols="12">
         <div class="credits">
-          <h2>Credits:</h2>
+          <h2>App Credits</h2>
           <p>
             Roman imagery, informational text about the mission and Nancy Grace Roman, and suggestions for Points of
             Interest to highlight were provided by the
-            <strong><a href="https://science.nasa.gov/mission/roman-space-telescope/">NASA Roman</a></strong> First Images team.
+            <strong><a href="https://science.nasa.gov/mission/roman-space-telescope/first-images/">NASA Roman First Images</a></strong> team.
           </p>
           <h3>
             <a
@@ -247,12 +247,17 @@
               rel="noopener noreferrer"
             >Cosmic Data Stories</a>
           </h3>
-          <p>Cosmic Data Stories is part of NASA's Science Activation program.</p>
           <p>Patricia Udomprasert</p>
           <p>Jonathan Carifio</p>
           <p>John Lewis</p>
           <p>Alyssa Goodman</p>
           <p>With recommendations from Harry Houghton, Susan Sunbury, Mary Dussault, and Erika Wright on the user experience and learning goals.</p>
+          <p>Cosmic Data Stories is part of NASA's 
+            <a 
+              href="https://science.nasa.gov/learn/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >Science Activation</a> program.</p>
           <h3>
             <a
               href="https://www.rocketcenter.com/INTUITIVEPlanetarium"
@@ -273,6 +278,45 @@
           <p>David Weigel</p>
           <p>Peter Williams</p>
 
+          <h2>Roman Image Credits</h2>
+          <ul>
+            <li>
+              <p>
+                <open-in-new href="https://science.nasa.gov/asset/roman/carina-nebula-complex/">Carina Nebula Complex</open-in-new><br>
+                Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
+              </p>
+            </li>
+            <li>
+              <p>
+                <open-in-new href="https://science.nasa.gov/asset/roman/fornax-a/">Fornax A</open-in-new><br>
+                Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
+              </p>
+            </li>
+            <li>
+              <p>
+                <open-in-new href="https://science.nasa.gov/asset/roman/abell-3128/">Abell 3128</open-in-new><br>
+                Image: NASA, Caltech/IPAC, STScI; Image Processing: Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Joseph DePasquale (STScI), Dario Fadda (STScI), Vihang Mehta (Caltech/IPAC), Maxime Rizzo (NASA-GSFC)
+              </p>
+            </li>
+            <li>
+              <p>
+                <open-in-new href="https://science.nasa.gov/asset/roman/galactic-center/">Galactic Center</open-in-new><br>
+                Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
+              </p>
+            </li>
+            <li>
+              <p>
+                <open-in-new href="https://science.nasa.gov/asset/roman/orion-nebula/">Orion Nebula</open-in-new><br>
+                Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
+              </p>
+            </li>
+            <li>
+              <p>
+                <open-in-new href="https://science.nasa.gov/asset/roman/large-magellanic-cloud/">Large Magellanic Cloud</open-in-new><br>
+                Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC), Rachel Akeson (Caltech/IPAC), Andrea Bellini (STScI)
+              </p>
+            </li>
+          </ul>
         </div>
         <v-spacer class="end-spacer"></v-spacer>
       </v-col>
@@ -288,6 +332,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { supportsTouchscreen } from "@cosmicds/vue-toolkit";
+import OpenInNew from "./OpenInNew.vue";
 
 defineProps<{
   imagesLoaded: boolean[];
@@ -300,3 +345,20 @@ const emit = defineEmits<{
 
 const touchscreen = ref(supportsTouchscreen());
 </script>
+
+<style scoped lang="less">
+// more specific than TabbedSheet's `.tab-page details` margin, which would otherwise win
+.credits details.image-credits {
+  margin-top: 1.5em;
+}
+
+// a collapsible credits list: keep the heading on the same line as the disclosure triangle
+.credits summary {
+  cursor: pointer;
+
+  h3 {
+    display: inline;
+  }
+}
+
+</style>

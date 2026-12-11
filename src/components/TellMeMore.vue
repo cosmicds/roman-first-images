@@ -11,6 +11,17 @@
       More about this image is coming soon.
     </p>
     <div
+      v-if="showAlternate"
+    >
+      <v-switch
+        v-model="alternate"
+        label="Show alternate image"
+      ></v-switch>
+      <div v-if="alternateText">
+        {{ alternateText }}
+      </div>
+    </div>
+    <div
       v-if="comparisons.length"
       class="tell-me-more-comparisons"
     >
@@ -70,15 +81,20 @@ import type { Place } from "@wwtelescope/engine";
 import type { ComparisonKey } from "../disembargo";
 import type { ComparisonOption } from "../types";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   title: string;
   /** the tour's main place; its wtml description is the text here */
   place?: Place;
   comparisons: ComparisonOption[];
-}>();
+  showAlternate?: boolean;
+  alternateText?: string;
+}>(), {
+  showAlternate: false,
+});
 
 /** the picked comparison's key, null for none */
 const selected = defineModel<ComparisonKey | null>("selected", { default: null });
+const alternate = defineModel<boolean>("alternate", { default: false });
 /** the comparison's opacity over Roman: 0 shows Roman, 1 the comparison */
 const comparisonOpacity = defineModel<number>("comparisonOpacity", { required: true });
 

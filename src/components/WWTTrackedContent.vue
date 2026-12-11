@@ -31,6 +31,8 @@ interface WWTTrackedContentProps {
   zoomDeg?: Degree | null; // Optional zoom level, if needed
   clickInstant?: boolean; // Optional, if you want to control the instant navigation
   doubleClickInstant?: boolean; // Optional, if you want to control the instant navigation
+  showClose?: boolean; // Optional, to add a close button
+  closeLabel?: string | ((name: string) => string);
   goToPlace?: boolean; // Optional, if you want it to go to the place and ignore zoomDeg
   debug?: boolean; // Optional, for debugging purposes
 }
@@ -45,6 +47,8 @@ const props = withDefaults(defineProps<WWTTrackedContentProps>(), {
   place: undefined,
   goToPlace: false,
   debug: false,
+  close: false,
+  closeLabel: "Close",
   name: "default name",
 });
 
@@ -71,6 +75,12 @@ const ready = ref(false);
 const parent = ref<HTMLElement | null>(null);
 const trackedElement = ref<TrackedHTMLElement | null>(null);
 
+const closeLabel = computed(() => {
+  if (!props.showClose) { return null; };
+  if (typeof props.closeLabel === "string") { return props.closeLabel; }
+  return props.closeLabel(props.name);
+});
+
 function goTo(instant = false) {
   if (ready.value && trackedElement.value !== null) {
     console.log("Current zoomDeg", zoomDeg.value);
@@ -96,9 +106,11 @@ function goTo(instant = false) {
 const emit = defineEmits<{
   click: [event: MouseEvent];
   dblclick: [event: MouseEvent];
+  close: [];
 }>();
 
 function onClick(event: MouseEvent) {
+  console.log(event);
   if (props.centerOnClick && ready.value && trackedElement.value !== null) {
     goTo(props.clickInstant);
   }
@@ -215,18 +227,25 @@ const slots = defineSlots<{
     _name: string;
     offsetDec?: Degree;
     offsetRa?: Degree;
+    onClick: (event: MouseEvent) => void;
+    onDoubleClick: (event: MouseEvent) => void;
+  };
+  close: {
+    ra: number;
+    dec: number;
+    _name: string;
+    offsetDec?: Degree;
+    offsetRa?: Degree;
   };
 }>();
 </script>
 
 <template>
-  <button
+  <span
     ref="parent"
     type="button"
     class="wwt-tracked-content"
     :aria-label="name"
-    @click="onClick"
-    @dblclick="onDoubleClick"
   >
     <slot
       :ra="ra"
@@ -234,14 +253,41 @@ const slots = defineSlots<{
       :_name="name"
       :offset-dec="offsetDec"
       :offset-ra="offsetRA"
+      :on-click="onClick"
+      :on-double-click="onDoubleClick"
     >
-      <span :class="['default-wwt-tracked-content-content', { debug: debug }]"></span>
+      <button
+        :class="['default-wwt-tracked-content-content', { debug: debug }]"
+        @click="onClick"
+        @dblclick="onDoubleClick"
+      >
+        {{ name }}
+      </button>
     </slot>
+    <span
+      v-if="showClose"
+      class="wwt-tracked-content-close-container"
+    >
+      <slot
+        name="close"
+        :ra="ra"
+        :dec="dec"
+        :_name="name"
+        :offset-dec="offsetDec"
+        :offset-ra="offsetRA"
+      >
+        <button
+          class="wwt-tracked-close-btn"
+          :aria-label="closeLabel ?? 'Close'"
+          @click="emit('close')"
+        >&times;</button>
+      </slot>
+    </span>
     <span
       v-if="debug"
       class="tracking-debug-circle tracked-element"
     ></span>
-  </button>
+  </span>
 </template>
 
 <style lang="less">
@@ -249,6 +295,7 @@ const slots = defineSlots<{
   pointer-events: auto;
   user-select: none;
   cursor: pointer;
+  width: max-content;
 }
 
 .wwt-tracked-content.debug {
@@ -273,5 +320,29 @@ const slots = defineSlots<{
   background-color: transparent;
   border: 2px solid red;
   transform: translate(-50%, -50%);
+}
+
+.wwt-tracked-content-close-container {
+  position: absolute;
+  top: calc(-0.75em - 8px);
+  right: calc(-1em - 8px);
+  width: max-content;
+}
+
+.wwt-tracked-close-btn {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: #EBEBF0;
+  opacity: 0.75;
+  color: black;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
 }
 </style>

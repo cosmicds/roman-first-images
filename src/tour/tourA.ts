@@ -49,7 +49,7 @@ export function createTourA(wtml: WtmlLoaderReturn): TourSetup[] {
       id: "explore",
       title: "",
       text: tourAText["explore"].text,
-      
+
       setup: async (_oldStep, _newStep, options) => {
         showComparison(null);
         const instant = options?.instant ?? false;
@@ -61,7 +61,7 @@ export function createTourA(wtml: WtmlLoaderReturn): TourSetup[] {
       id: "where-next",
       title: "",
       text: tourAText["where-next"].text,
-      
+
       setup: async () => {
         showComparison(null);
       },

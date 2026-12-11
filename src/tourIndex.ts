@@ -47,6 +47,8 @@ tourOrder.forEach((index, name) => {
   orderedTourNames[index] = name;
 });
 
+export const alternateImageAWtml = "./imageA-alternate-embargo.wtml";
+
 import imageA from "./assets/images/imageA.jpg";
 import imageB from "./assets/images/imageB.jpg";
 import imageC from "./assets/images/imageC.jpg";

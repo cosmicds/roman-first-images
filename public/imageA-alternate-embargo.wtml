@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Folder Browseable="True"
+  Group="Explorer"
+  Name="Galaxy Cluster A3128 (GRISM)"
+  Searchable="True">
+  <Place Angle="0"
+    AngularSize="0"
+    Constellation="HOR"
+    DataSetType="Sky"
+    Dec="-52.58177822625612"
+    Magnitude="0"
+    Name="Galaxy Cluster A3128 (GRISM)"
+    Opacity="100"
+    RA="3.5097100817378006"
+    Rotation="-1.308999999999998"
+    Thumbnail="http://localhost:8080/abell-embargo/thumb.jpg"
+    ZoomLevel="4.099231968202631">
+    <Description><![CDATA[
+      <p>
+        Abell 3128 is a "nearby" cluster of hundreds of galaxies, bound together by gravity, about 800 million light years away. This image is a treasure trove of galaxies of all kinds. Pan around and zoom way in to see gorgeous spiral galaxies, unusual double-ringed lenticular galaxies, merging galaxies, and a gravitationally lensed galaxy. 
+      </p>
+      <p>
+        Some of the galaxies in this image look noticeably more yellow than the rest. They are not part of Abell 3128. They belong to a second cluster, much farther away, known not-so-poetically as "ACT-CL J0330-5227." Its galaxies look yellower because the universe is expanding: the farther away a galaxy is, the faster it is moving away from us, and the more its light is Doppler shifted toward redder colors. 
+      </p>
+      <p>
+        The gravitationally lensed galaxy is farther away still. Its light is bent and magnified by the gravity of the distant yellow cluster on its way to us.
+      </p>
+      <p>
+        Note that the galaxies are displayed in "false color" because our eyes cannot detect the infrared light that Roman uses.
+      </p>
+      <p>
+        This false color image is created from multiple filters on the Roman Space Telescope.
+      </p>
+      <ul>
+        <li>
+          Blue = F062
+        </li>
+        <li>
+          Green = F106
+        </li>
+        <li>
+          Red = F158+F213
+        </li>
+        <li>
+          Luminosity = F146
+        </li>
+      </ul>
+    ]]></Description>
+    <ForegroundImageSet>
+        <ImageSet BandPass="Visible" BaseDegreesPerTile="0.9900070248223353" BaseTileLevel="0" BottomsUp="False" CenterX="52.6489008699492" CenterY="-52.5909819208828" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="Abell 3128 (GRISM)" Projection="Tan" QuadTreeMap="" Rotation="-75.47796714578351" Sparse="True" StockSet="False" TileLevels="7" Url="https://data1.wwtassets.org/cosmicds-data/abell3128grism/{1}/{3}/{3}_{2}.png" WidthFactor="2">
+        <ThumbnailUrl>https://data1.wwtassets.org/cosmicds-data/abell3128grism/thumb.jpg</ThumbnailUrl>
+      </ImageSet>
+    </ForegroundImageSet>
+  </Place>
+</Folder>

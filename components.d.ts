@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AttentionHook: typeof import('./src/components/AttentionHook.vue')['default']
     BrightnessContrast: typeof import('./src/components/BrightnessContrast.vue')['default']
+    CoordinateReadout: typeof import('./src/components/CoordinateReadout.vue')['default']
     CrossfadeSlider: typeof import('./src/components/CrossfadeSlider.vue')['default']
     ExpansionWrapper: typeof import('./src/components/ExpansionWrapper.vue')['default']
     FolderView: typeof import('./src/components/FolderView.vue')['default']
@@ -21,6 +22,7 @@ declare module 'vue' {
     ImagesetPreview: typeof import('./src/components/ImagesetPreview.vue')['default']
     Infobox: typeof import('./src/components/Infobox.vue')['default']
     Loader: typeof import('./src/components/Loader.vue')['default']
+    OpenInNew: typeof import('./src/components/OpenInNew.vue')['default']
     Scalebar: typeof import('./src/components/Scalebar.vue')['default']
     ScienceInfo: typeof import('./src/components/ScienceInfo.vue')['default']
     SliderEndPicker: typeof import('./src/components/SliderEndPicker.vue')['default']

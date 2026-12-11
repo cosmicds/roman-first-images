@@ -6,21 +6,14 @@
     opacity="0.95"
     scrim="background-darker-navy"
     :style="cssVars"
+    persistent
   >
     <focus-trap>
       <div
         id="splash-screen"
-        v-click-outside="closeSplashScreen"
         :style="cssVars"
       >
         <div id="first-splash-row">
-          <font-awesome-icon
-            id="close-splash-button"
-            icon="xmark"
-            tabindex="0"
-            @click="closeSplashScreen"
-            @keyup.enter="closeSplashScreen"
-          />
           <div
             id="splash-screen-text"
             class="mb-2"
@@ -31,7 +24,7 @@
               :src="previewSrc"
               :alt="title"
             />
-            <p>in an interactive "night sky" view.</p>
+            <p>in an interactive sky view.</p>
           </div>
         </div>
 
@@ -49,17 +42,48 @@
                 src="@/assets/Roman-insignia-white.png"
               />
             </a>
-            <v-btn
-              class="splash-get-started"
-              :density="$vuetify.display.xs ? 'compact' : 'default'"
-              :size="$vuetify.display.xs ? 'large' : 'x-large'"
-              variant="elevated"
-              rounded="lg"
-              @click="closeSplashScreen"
-              @keyup.enter="closeSplashScreen"
-            >
-              Let's go!
-            </v-btn>
+            <div class="splash-buttons">
+              <v-btn
+                class="splash-select"
+                :density="$vuetify.display.xs ? 'compact' : 'default'"
+                :size="$vuetify.display.xs ? 'large' : 'x-large'"
+                variant="elevated"
+                rounded="lg"
+                @click="closeSplashScreen('tour')"
+                @keyup.enter="closeSplashScreen('tour')"
+              >
+                <template #prepend>
+                  <font-awesome-icon icon="signs-post" />
+                </template>
+                Guide me
+              </v-btn>
+              <v-btn
+                class="splash-select"
+                :density="$vuetify.display.xs ? 'compact' : 'default'"
+                :size="$vuetify.display.xs ? 'large' : 'x-large'"
+                variant="elevated"
+                rounded="lg"
+                @click="closeSplashScreen('explore')"
+                @keyup.enter="closeSplashScreen('explore')"
+              >
+                <template #prepend>
+                  <font-awesome-icon icon="images" />
+                </template>
+                Let me explore
+              </v-btn>
+              <!-- a button, as it opens a dialog rather than going anywhere; styled as a text link -->
+              <button
+                type="button"
+                class="splash-whats-new"
+                @click="showChanges = true"
+              >
+                <v-icon
+                  icon="mdi-creation"
+                  size="small"
+                />
+                <span>What's new</span>
+              </button>
+            </div>
             <!-- <credit-logos
               id="splash-screen-credit-logos"
               logo-size="2rem"
@@ -96,14 +120,53 @@
             >Nancy Grace Roman Space Telescope</a>.
           </span>
         </div>
+
+        <!-- rendered here, not teleported to the page's end (attach), so it's inside the focus trap, which would
+             otherwise block clicks on it. Closing it leaves the splash up: only the two buttons above close that -->
+        <v-dialog
+          v-model="showChanges"
+          :attach="true"
+          max-width="500px"
+        >
+          <v-card class="splash-changes-card">
+            <div class="splash-changes-title">
+              <h3>What's new</h3>
+              <font-awesome-icon
+                class="splash-changes-close"
+                icon="xmark"
+                size="lg"
+                tabindex="0"
+                role="button"
+                aria-label="Close What's new"
+                @click="showChanges = false"
+                @keyup.enter="showChanges = false"
+              />
+            </div>
+            <v-card-text class="pa-0">
+              <ul class="splash-changes-list">
+                <li
+                  v-for="change in changes"
+                  :key="change.date"
+                >
+                  <strong>{{ change.date }}</strong><br>
+                  <!-- eslint-disable-next-line vue/no-v-html -- our own text from changes.ts -->
+                  <span v-html="change.html"></span>
+                </li>
+              </ul>
+            </v-card-text>
+          </v-card>
+        </v-dialog>
       </div>
     </focus-trap>
   </v-overlay>
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { FocusTrap } from "focus-trap-vue";
+import { changes } from "@/changes";
+
+const showChanges = ref(false);
 
 // in public/ (index.html's og:image uses it too); bound as a string so Vite doesn't
 // resolve it relative to this file, as it would a literal src="./preview.jpg"
@@ -126,6 +189,8 @@ export interface Props {
   highlightColor?: string;
 }
 
+type ModeSelection = "tour" | "explore";
+
 const props = withDefaults(defineProps<Props>(), {
   cssVars: () => ({}),
 });
@@ -138,7 +203,9 @@ const cssVars = computed(() => {
   };
 });
 
-const emits = defineEmits(["close"]);
+const emits = defineEmits<{
+  close: [selection: ModeSelection];
+}>();
 
 const showSplashScreen = defineModel<boolean>({ default: true });
 const splash = new URLSearchParams(window.location.search).get("splash")?.toLowerCase() !== "false";
@@ -146,9 +213,9 @@ if (!splash) {
   showSplashScreen.value = false;
 }
 
-function closeSplashScreen() {
+function closeSplashScreen(selection: ModeSelection) {
   showSplashScreen.value = false;
-  emits("close");
+  emits("close", selection);
 }
 </script>
 
@@ -167,19 +234,20 @@ function closeSplashScreen() {
   color: white;
 
   @media (max-width: 699px) {
-    max-height: 80vh;
+    max-height: 90vh;
     max-width: 90vw;
   }
 
   @media (min-width: 700px) {
-    max-height: 85vh;
+    max-height: 90vh;
     max-width: min(70vw, 800px);
   }
 
   justify-content: space-around;
   align-content: center;
-  padding-top: 2rem;
-  padding-bottom: 1rem;
+  // the same above the image and below the credits (the credits block has no bottom margin, to keep them equal)
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
   padding-inline: 2rem;
 
   border-radius: 30px;
@@ -232,10 +300,15 @@ function closeSplashScreen() {
     }
   }
 
+  // full width, but no taller than 40% of the screen; past that the picture narrows inside its box, keeping its
+  // shape, centered (object-fit). The box keeps width: 100%, as the text column takes its width from it.
+  // svh: the height with phone browsers' toolbars showing, so the cap doesn't grow when they hide
   #splash-preview {
     display: block;
     width: 100%;
     height: auto;
+    max-height: 40svh;
+    object-fit: contain;
   }
 
   #splash-screen-text {
@@ -245,12 +318,107 @@ function closeSplashScreen() {
     line-height: 130%;
   }
 
-  .splash-get-started {
+  .splash-buttons {
+    display: flex;
+    flex-direction: column;
+    // the elevated buttons' shadow reaches ~3px below each one, so a smaller gap reads as touching
+    gap: 10px;
+
+    // touchscreens: room to tap one button without hitting the other
+    @media (pointer: coarse) {
+      gap: 16px;
+    }
+
+    // desktop (wide, with a mouse or trackpad): a little more room than phones
+    @media (min-width: 600px) and (pointer: fine) {
+      gap: 14px;
+    }
+  }
+
+  .splash-select {
+    // Vuetify's x-large padding is 24px
+    --splash-btn-pad: 16px;
     border: 2px solid rgb(var(--v-theme-roman-secondary-blue));
     background-color: rgb(var(--v-theme-background-darker-navy));
     color: rgb(var(--v-theme-roman-light-cyan));
-    font-size: calc(1.1 * var(--default-font-size));
+    font-size: var(--default-font-size);
     font-weight: bold !important;
+    // Vuetify's x-large default-density height is 52px
+    height: 44px;
+    padding-inline: var(--splash-btn-pad);
+    // the stacked buttons stretch to the widest one's width; give the label column the spare room, so the icon
+    // (the prepend slot) stays at the left edge and the label is centered in the rest
+    grid-template-columns: max-content 1fr max-content;
+
+    // the space after the icon, set so the label's letters are centered between the icon's visible right edge and the
+    // inside of the right border. Measured on screenshots: at padding + 2px (the boxes matched) the letters sat ~2px
+    // right of that, as the icon's box is a little wider than its drawing; 4px less moves them the 2px back
+    .v-btn__prepend {
+      margin-inline-end: calc(var(--splash-btn-pad) - 2px);
+    }
+  }
+
+  .splash-whats-new {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    color: rgb(var(--v-theme-roman-light-cyan));
+    font-size: var(--default-font-size);
+
+    // the words only, not the icon
+    span {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    &:hover span {
+      text-decoration-thickness: 2px;
+    }
+
+    // touchscreens: more room above, so a tap aimed at the link doesn't land on the button over it
+    // (18px in all, with the buttons' 16px gap)
+    @media (pointer: coarse) {
+      margin-top: 2px;
+    }
+
+    // desktop: 16px in all, with the buttons' 14px gap
+    @media (min-width: 600px) and (pointer: fine) {
+      margin-top: 2px;
+    }
+  }
+
+  .splash-changes-card {
+    padding: 1rem;
+    border: 2px solid rgb(var(--v-theme-roman-secondary-blue));
+    background-color: rgb(var(--v-theme-background-darker-navy));
+    color: white;
+  }
+
+  .splash-changes-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+
+    h3 {
+      color: rgb(var(--v-theme-roman-light-cyan));
+    }
+  }
+
+  .splash-changes-close {
+    cursor: pointer;
+    padding: 0.25rem;
+    margin: -0.25rem;
+  }
+
+  .splash-changes-list {
+    padding-inline-start: 1.25em;
+    text-align: start;
+
+    li + li {
+      margin-top: 0.75rem;
+    }
   }
 
   #splash-screen-guide {
@@ -271,7 +439,7 @@ function closeSplashScreen() {
 
   #splash-screen-acknowledgements {
     // margin-top: 3rem;
-    margin: clamp(0.5rem, 3vh, 3rem) auto;
+    margin: clamp(0.5rem, 3vh, 3rem) auto 0;
     font-size: calc(var(--default-font-size));
     line-height: calc(var(--default-line-height));
     width: 80%;
@@ -281,64 +449,49 @@ function closeSplashScreen() {
     }
   }
 
-  // logo and "Let's go!" button side by side; wraps to stacked on narrow screens
+  // logo and buttons as a centered pair, at every size. The row is widened from the 80%-wide
+  // acknowledgements block to the splash's content edge (12.5% each side) so the pair fits on one line on
+  // phones. The gap is a grid column that is 2rem when there's room and shrinks toward 0 instead of wrapping.
   #splash-screen-logos {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto minmax(0, 2rem) max-content;
     justify-content: center;
     align-items: center;
-    column-gap: 1rem;
-    row-gap: 0.5rem;
-    margin-bottom: 1rem;
+    margin-inline: -12.5%;
+    // padding, not margin, above: as the block's first child a top margin would merge into the block's own
+    padding-top: 0.75rem;
+    margin-bottom: 1.75rem;
 
-    .splash-get-started {
+    .splash-select {
       margin-top: 0;
     }
 
-    // small screens: logo and button as a centered pair. The row is widened from the 80%-wide
-    // acknowledgements block to the splash's content edge (12.5% each side) so the pair fits on one line.
-    // The gap is a grid column that is 2rem when there's room and shrinks toward 0 instead of wrapping.
+    #roman-logo-link {
+      grid-column: 1;
+    }
+
+    // the grid places its direct child, the buttons' wrapper, not the buttons inside it
+    .splash-buttons {
+      grid-column: 3;
+      // the logo PNG has transparent padding along its bottom (15 of its 178px rows), so centering on
+      // the image box leaves the buttons low; raise them by half that strip (4px at the 90px logo height)
+      translate: 0 -4px;
+    }
+
     @media (max-width: 599px) {
-      display: grid;
-      grid-template-columns: auto minmax(0, 2rem) max-content;
-      justify-content: center;
-      column-gap: 0;
-      margin-inline: -12.5%;
-
-      #roman-logo-link {
-        grid-column: 1;
-      }
-
-      .splash-get-started {
-        grid-column: 3;
-        padding-inline: 10px;
-        font-size: var(--default-font-size);
-        // the logo PNG has transparent padding along its bottom (15 of its 178px rows), so centering on
-        // the image box leaves the button low; raise it by half that strip at the 90px logo height
-        translate: 0 -4px;
+      .splash-select {
+        --splash-btn-pad: 8px;
+        // extra room before the icon only; the right side stays at --splash-btn-pad, which the label centering uses
+        padding-inline-start: 12px;
+        font-size: calc(0.9 * var(--default-font-size));
+        // Vuetify's large compact-density height is 32px
+        height: 28px;
       }
     }
 
-    // large screens: logo stays centered, button is centered between the logo and the splash border.
     @media (min-width: 600px) {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      column-gap: 0;
-      // stretch the row from the 80%-wide acknowledgements block out to the splash border:
-      // 12.5% of 80% is the 10% on each side, plus the splash's 2rem padding-inline
-      margin-inline: calc(-12.5% - 2rem);
-
-      #roman-logo-link {
-        grid-column: 2;
-      }
-
-      .splash-get-started {
-        grid-column: 3;
-        justify-self: center;
-        // the logo PNG has ~7px of transparent padding on its right at 150px tall; shift the button
-        // half of that left so it's centered on the visible artwork, not the image box
-        margin-left: -7px;
-        // same for the transparent strip along the logo's bottom (see small screens), at 150px tall
+      .splash-buttons {
+        // half the logo's bottom strip at its 150px height
         translate: 0 -6px;
       }
     }
@@ -389,7 +542,7 @@ function closeSplashScreen() {
       line-height: 75%;
     }
 
-    .splash-get-started {
+    .splash-select {
       margin-bottom: 0;
     }
 
@@ -409,13 +562,12 @@ function closeSplashScreen() {
   #splash-screen-acknowledgements > span {
     display: none;
   }
-  // with the logo hidden, drop the grid so the button is centered on its own
+  // with the logo hidden, drop the grid so the buttons are centered on their own
   #splash-screen #splash-screen-logos {
     display: flex;
     margin-inline: auto;
 
-    .splash-get-started {
-      margin-left: 0;
+    .splash-buttons {
       translate: none;
     }
   }
