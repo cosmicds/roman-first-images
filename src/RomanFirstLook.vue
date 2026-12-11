@@ -447,6 +447,24 @@
             </v-menu>
           </div>
           <div id="right-buttons">
+            <!-- a link to the camera's view, and an image of it; up here, on every screen, so it's found without a
+                 tour step pointing it out -->
+            <share-view
+              v-if="!hideUI"
+              v-slot="{ props: shareProps }"
+            >
+              <icon-button
+                id="share-view-button"
+                :activator-props="shareProps"
+                icon="mdi-share-variant"
+                aria-label="Share this view"
+                :color="accentColor2"
+                :focus-color="accentColor2"
+                tooltip-text="Share this view"
+                tooltip-location="start"
+                size="1x"
+              />
+            </share-view>
             <icon-button
               v-if="kiosk && !fullscreen"
               id="fullscreen-icon"
@@ -1204,7 +1222,10 @@ const urlState = useUrlState({ autoUpdate: false, inAddressBar: false, clearOnLo
 const tourFromUrl = ref("");
 urlState.track("tour", tourFromUrl);
 const startingMode = tourOrder.get(tourFromUrl.value as TourName);
-const startTour = !urlState.loadedFromUrl.value.includes("tour") || startingMode !== undefined;
+// a shared link (?view=ra,dec,zoom,roll, see useShareView) opens at its view, with the tour closed
+import { useShareView } from "./composables/useShareView";
+const { sharedView, goToSharedView } = useShareView();
+const startTour = sharedView === null && (!urlState.loadedFromUrl.value.includes("tour") || startingMode !== undefined);
 
 type Mode = number;
 const mode = ref<Mode>(startingMode ?? 0);
@@ -1339,7 +1360,17 @@ onMounted(() => {
         positionSet.value = true;
         layersLoaded.value = true;
         active.value = true;
-        gotoMainImage(mode.value, true);
+        if (sharedView) {
+          // onMove picks the image in view (mode), but only gotoTarget (gotoMainImage) would put it in front and
+          // show it (WWT's foreground opacity starts at 0), so that's done here once the camera is there
+          goToSharedView()?.then(() => {
+            onMove();
+            setMainImage(mode.value);
+            store.setForegroundOpacity(opacity.value);
+          });
+        } else {
+          gotoMainImage(mode.value, true);
+        }
         // with ?splash=false there's no splash to close, so the tour starts here
         if (!showSplashScreen.value) {
           showTour.value = startTour;
@@ -2750,6 +2781,13 @@ body {
 
 .svg-inline--fa {
   aspect-ratio: 1.3 / 1;
+}
+
+// the two button columns at least a button wide, so the image's name between them stays centred: on phones and tablets
+// the left one is empty (its buttons are in the bar) while the right one has the share button
+#left-buttons,
+#right-buttons {
+  min-width: 40px;
 }
 
 #right-buttons {
