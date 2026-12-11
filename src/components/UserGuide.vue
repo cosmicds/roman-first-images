@@ -100,7 +100,8 @@
       >
         <template v-if="!touchscreen">
           <strong>ctrl + click + drag</strong><br>
-          <span style="color: #bbb">keyboard control coming soon</span>
+          or<br>
+          <strong>Q-E</strong> keys
         </template>
         <template v-else>
           <strong>2-finger twist</strong>

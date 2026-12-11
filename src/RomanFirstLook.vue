@@ -1314,6 +1314,15 @@ onMounted(() => {
     //   event.stopImmediatePropagation();
     // }, true);
 
+    const rollAmount = 15;
+    window.addEventListener("keydown", (event: KeyboardEvent) => {
+      if (event.code === "KeyE") {
+        WWTControl.singleton._tilt(-rollAmount, -rollAmount);
+      } else if (event.code === "KeyQ") {
+        WWTControl.singleton._tilt(rollAmount, rollAmount);
+      }
+    });
+
     Promise.all(wtmls.map((wtml) => wtml.ready))
       .then(() => {
         wtmls.forEach((wtml, index) => {
