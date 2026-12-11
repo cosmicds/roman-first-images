@@ -165,6 +165,14 @@
           hide-details
           density="compact"
         ></v-checkbox>
+        <v-checkbox
+          v-model="showComparisonPicker"
+          label="Comparison Images"
+          :disabled="tellMeMoreComparisons.length == 0"
+          :color="accentColor2"
+          hide-details
+          density="compact"
+        ></v-checkbox>
         <!-- last, as its sliders make it the tallest group: they open under its checkbox -->
         <v-divider class="options-divider"></v-divider>
         <div class="options-adjust">
@@ -445,6 +453,47 @@
                 </v-list-item>
               </v-list>
             </v-menu>
+            <v-select
+              :model-value="shownComparison"
+              @update:model-value="(comparison: ComparisonKey | null) => {
+                shownComparison = comparison;
+                if (comparison) {
+                  flyToAndFadeComparison(comparison, 1);
+                }
+              }"
+              v-if="showComparisonPicker && tellMeMoreComparisons.length > 0"
+              class="comparison-picker"
+              :items="tellMeMoreComparisons"
+              item-title="name"
+              item-value="key"
+              label="Compare with"
+              density="compact"
+              variant="outlined"
+              hide-details
+              clearable
+              bg-color="surface"
+              :color="accentColor"
+            >
+              <template #item="{ props: itemProps, item }">
+                <v-list-item v-bind="itemProps">
+                  <template #prepend>
+                    <imageset-preview
+                      v-if="item.raw.place"
+                      class="comparison-preview"
+                      :place="item.raw.place"
+                    />
+                  </template>
+                </v-list-item>
+              </template>
+              <template #selection="{ item }">
+                <imageset-preview
+                  v-if="item.raw.place"
+                  class="comparison-preview"
+                  :place="item.raw.place"
+                />
+                {{ item.title }}
+              </template>
+            </v-select>
           </div>
           <div id="right-buttons">
             <icon-button
@@ -812,11 +861,8 @@
             value="tell-me-more"
           >
             <tell-me-more
-              v-model:selected="tellMeMoreComparison"
-              v-model:comparison-opacity="comparisonOpacity"
               :title="currentTourTitle"
               :place="topLevelPlaces[mode]"
-              :comparisons="tellMeMoreComparisons"
             />
           </tab-page>
         </tabbed-sheet>
@@ -1849,7 +1895,7 @@ watch(opacity, store.setForegroundOpacity);
 // tour //
 import { useTour } from "./composables/useTour";
 import { tourTitles, comparisons, comparisonsWtmlFile, type ComparisonKey } from "./disembargo";
-import { comparisonDescription, comparisonOpacity, comparisonPlace, flyToComparison, flyToView, mainImageFit, setComparisonsWtml, setMainImageFit, shownComparison, showComparison, type ObjectOfInterest } from "./tour/tourActions";
+import { comparisonDescription, comparisonOpacity, comparisonPlace, flyToComparison, flyToView, mainImageFit, setComparisonsWtml, setMainImageFit, shownComparison, showComparison, type ObjectOfInterest, flyToAndFadeComparison } from "./tour/tourActions";
 import type { SliderEndOption } from "./components/SliderEndPicker.vue";
 
 // The top slider, from 0 (the image underneath) to 1 (the layer on top fully shown). With a comparison up it fades
@@ -2388,6 +2434,8 @@ function rememberSeen(key: string) {
   }
 }
 
+const showComparisonPicker = ref(false);
+
 // A step with openSliderPickers opens both pickers as it starts, to show what they do. They stay open (persistent)
 // until each is used, SliderEndPicker's 8 seconds run out, or the step ends. Seen means one of them closed while the
 // step is still up (picked from, timed out, or clicked shut); leaving the step while they're open doesn't count.
@@ -2593,24 +2641,6 @@ const tellMeMoreComparisons = computed<ComparisonOption[]>(() =>
     return [{ key, name: comparison.name, shortName: comparison.shortName, place: comparisonPlace(key), description: comparisonDescription(key) }];
   }),
 );
-
-// the comparison over the main image, if Tell Me More offers it; picking one shows it and flies there. An object's
-// card goes, since the camera's leaving its label. Exploring, that closes the tour, whose cleanup (the showTour
-// watcher) takes down the comparison and stops the camera, so the comparison and the fly wait a tick for it.
-const tellMeMoreComparison = computed({
-  get: () => tellMeMoreComparisons.value.find((c) => c.key === shownComparison.value)?.key ?? null,
-  set: (key: ComparisonKey | null) => {
-    if (selectedObject.value) {
-      dismissSelectedObject();
-    }
-    nextTick(() => {
-      showComparison(key, true);
-      if (key) {
-        flyToComparison(key, 3);
-      }
-    });
-  },
-});
 
 const showImagePicker = ref(false);
 
@@ -3268,8 +3298,9 @@ button:focus-visible,
 #center-buttons {
   min-width: 2rem;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -4190,5 +4221,19 @@ h4 {
   // Use John's glass concept but apply to dark background to visually associate with buttons and so white text is still readable when image behind is very bright.
   background: rgba(var(--v-theme-surface), 0.55);
   backdrop-filter: blur(10px);
+}
+
+.comparison-picker {
+  width: 330px;
+  pointer-events: auto;
+  flex-grow: 0;
+}
+
+.comparison-preview {
+  width: 3rem;
+  height: 2rem;
+  margin-right: 0.5rem;
+  border-radius: 3px;
+  flex: none;
 }
 </style>

@@ -1,5 +1,5 @@
 import type { TourSetup } from "../types";
-import { goToView, flyToMainImage, showComparison, flyThrough, flyToAndFadeComparison } from "./tourActions";
+import { goToView, showComparison, flyThrough, flyToAndFadeComparison } from "./tourActions";
 import type { WtmlLoaderReturn } from "../composables/useWtmlLoader";
 import { tourBText } from "../embargo/tourText-embargo";
 import { featuredImagesetsSetup } from "./utils";
@@ -171,7 +171,7 @@ export function createTourB(wtml: WtmlLoaderReturn): TourSetup[] {
       text: tourBText["compare"].text,
 
       comparisons: ["tourB-1-hst", "tourB-1-jwst"],
-      
+
       setup: async (_oldStep, _newStep, options) => {
         showComparison("tourB-1-hst", true);
         goToView(tourBText["hubbleWebbZoomPosition"], options?.instant ?? false);
@@ -211,7 +211,7 @@ export function createTourB(wtml: WtmlLoaderReturn): TourSetup[] {
       id: "where-next",
       title: "",
       text: tourBText["where-next"].text,
-      
+
       setup: async () => {
         showComparison(null);
       },
