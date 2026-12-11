@@ -139,6 +139,14 @@
               </span>
             </template>
           </v-checkbox>
+          <v-checkbox
+            v-model="showCoordinates"
+            class="options-coordinates"
+            color="gray"
+            label="Coordinates"
+            hide-details
+            density="compact"
+          ></v-checkbox>
         </div>
         <v-divider class="options-divider"></v-divider>
         <v-checkbox
@@ -474,6 +482,10 @@
           id="bottom-content"
           v-hide="hideUI"
         >
+          <coordinate-readout
+            v-if="showCoordinates"
+            :orientation="barLayout ? 'row' : 'column'"
+          ></coordinate-readout>
           <scalebar
             :width="1920"
             :breakpoints="breakpoints"
@@ -1228,6 +1240,7 @@ let circle: Circle | null = null;
 const showOptions = ref(false);
 const showCircle = ref(true);
 const showLabels = ref(true);
+const showCoordinates = ref(false);
 // The labels turning on, ticked or by a tour step (step.showLabels), turn the region circle on with them, until
 // someone ticks or unticks the circle themselves: from then on their choice stands.
 let circleChosenByUser = false;
@@ -3245,6 +3258,17 @@ button:focus-visible,
   #body-logos {
     margin-right: -1rem;
   }
+}
+
+.coordinates {
+  font-size: 10pt;
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+}
+
+#app.bottom-drawer-open .coordinates {
+  bottom: 47px;
 }
 
 // clear the floating tour at the bottom left: its 1rem inset plus 0.25rem margin, its width, then a 1rem gap
