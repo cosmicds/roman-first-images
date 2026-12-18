@@ -5,6 +5,15 @@ __metadata:
   version: 8
   cacheKey: 10
 
+"@all1ndev/vue-local-scope@npm:^0.3.2":
+  version: 0.3.2
+  resolution: "@all1ndev/vue-local-scope@npm:0.3.2"
+  peerDependencies:
+    vue: ^3.5.26
+  checksum: 10/77c619d661777f472d77433a2bd9905c86c729f3a7544278a1ae11c56ce2d710cc45f56618667c7511c38da64b904eed31690308ad7ff77160a5071beeb28a13
+  languageName: node
+  linkType: hard
+
 "@babel/code-frame@npm:^7.29.0":
   version: 7.29.7
   resolution: "@babel/code-frame@npm:7.29.7"
@@ -95,6 +104,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@cosmicds/roman-first-look@workspace:."
   dependencies:
+    "@all1ndev/vue-local-scope": "npm:^0.3.2"
     "@cosmicds/vue-toolkit": "npm:^0.9.2"
     "@eslint/js": "npm:^10.0.1"
     "@fortawesome/fontawesome-svg-core": "npm:^7.3.1"

@@ -709,6 +709,38 @@
                           :key="index"
                           v-html="simpleMarkdownParse(paragraph)"
                         ></p>
+                        <local-scope
+                          v-if="shownComparison"
+                          :place="comparisonPlace(shownComparison)"
+                          #default="{ place }"
+                        >
+                          <template
+                            v-if="place.htmlDescription"
+                          >
+                            <hr class="selected-comparison-text-divider" />
+                            <p v-html="place.htmlDescription"></p>
+                            <local-scope
+                              :imageset="place?.get_studyImageset()"
+                              #default="{ imageset }"
+                            >
+                              <p
+                                v-if="imageset.get_creditsText()"
+                              >
+                                <small><em>
+                                  <a
+                                    v-if="imageset.get_creditsUrl()"
+                                    href="imageset.get_creditsUrl()"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    {{ imageset.get_creditsText() }}
+                                  </a>
+                                  <span v-else>{{ imageset.get_creditsText() }}</span>
+                                </em></small>
+                              </p>
+                            </local-scope>
+                          </template>
+                        </local-scope>
                       </div>
                     </template>
                   </tour-content>
@@ -2373,6 +2405,17 @@ function objectComparisons(object: ObjectOfInterest | null) {
   const keys = object?.comparisons ?? [];
   return Array.isArray(keys) ? keys : [keys];
 }
+function objectForComparison(key: ComparisonKey): ObjectOfInterest | null {
+  for (const objects of Object.values(objectsOfInterest)) {
+    for (const object of objects) {
+      if (object.comparisons && object.comparisons.includes(key)) {
+        return object;
+      }
+    }
+  }
+  return null;
+}
+
 const selectedObjectComparisons = computed(() => objectComparisons(selectedObject.value));
 watch(selectedObject, (object: ObjectOfInterest | null) => {
   if (object != null) {
@@ -2663,6 +2706,9 @@ watch(isMobile, (phone: boolean) => {
 function pickComparison(key: ComparisonKey | null) {
   if (selectedObject.value && (!key || !selectedObjectComparisons.value.includes(key))) {
     dismissSelectedObject();
+  }
+  if (key) {
+    selectedObject.value = objectForComparison(key);
   }
   nextTick(() => {
     showComparison(key, true);
@@ -3425,7 +3471,7 @@ html[data-focus-source="keyboard"] .v-field:has(input:focus-visible) {
   transition: scale 0.2s ease-in-out;
 }
 
-.tracked-element:hover {
+.tracked-element:not(:has(.is-active)):hover {
   scale: 1.2;
   z-index: 10;
 }
@@ -4641,5 +4687,9 @@ h4 {
   margin-right: 0.5rem;
   border-radius: 3px;
   flex: none;
+}
+
+.selected-comparison-text-divider {
+  margin: 5px 0;
 }
 </style>

@@ -19,6 +19,8 @@ import { WWTComponent, wwtPinia } from "@wwtelescope/engine-pinia";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
 
+import { LocalScope } from "@all1ndev/vue-local-scope";
+
 import {
   faBookOpen,
   faChevronDown,
@@ -78,6 +80,7 @@ createApp(RomanFirstLook, {
   .component("infobox", Infobox)
   .component("wwt-tracked-content", WWTTrackedContent)
   .component("scalebar", Scalebar)
+  .component('local-scope', LocalScope)
 
   // Directives
   .directive("hide", hide)
