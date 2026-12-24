@@ -2746,7 +2746,8 @@ function sliderOption(choice: SliderLeftChoice | SliderRightChoice): SliderEndOp
   if (choice === ROMAN) {
     return { value: ROMAN, label: "Roman", color: THEME_COLORS["roman-secondary-blue"], borderColor: THEME_COLORS["roman-secondary-blue"] };
   }
-  return { value: choice, label: comparisons[choice]?.shortName ?? choice, color: comparisonColor(choice) };
+  const comparison = comparisons[choice];
+  return { value: choice, label: comparison?.shortName ?? choice, menuLabel: comparison?.menuName, color: comparisonColor(choice) };
 }
 
 // each list, plus whatever its end is on if that isn't in it (so the end always has a label)

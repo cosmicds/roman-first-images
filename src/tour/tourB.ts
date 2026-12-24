@@ -170,7 +170,8 @@ export function createTourB(wtml: WtmlLoaderReturn): TourSetup[] {
       id: "compare",
       text: tourBText["compare"].text,
 
-      comparisons: ["tourB-1-hst", "tourB-1-jwst"],
+      // in wavelength order, longest first
+      comparisons: ["tourB-1-jwst", "tourB-1-hst"],
 
       setup: async (_oldStep, _newStep, options) => {
         showComparison("tourB-1-hst", true);

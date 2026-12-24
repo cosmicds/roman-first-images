@@ -1,10 +1,13 @@
 import type { TourSetup } from "../types";
-import { goToView, flyToMainImage, showComparison, flyToAndFadeComparison } from "./tourActions";
+import { goToView, flyToMainImage, flyThrough, showComparison } from "./tourActions";
 import type { WtmlLoaderReturn } from "../composables/useWtmlLoader";
 import { tourFText } from "../embargo/tourText-embargo";
 import { featuredImagesetsSetup } from "./utils";
 
 
+// The steps follow the Carina tour's (tourB.ts): the view, then the controls one at a time (panning and zooming, the
+// Roman outline, the opacity slider, a comparison, the slider's pickers), then the objects. Unlike Carina's, no buttons
+// are disabled: the intro points to the Carina tour, by the Pick Image button
 export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
   featuredImagesetsSetup(wtml);
 
@@ -14,61 +17,115 @@ export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
       id: "intro",
       title: "",
       text: tourFText["intro"].text,
-      setup: async () => {
+      setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        goToView(tourFText["initialPosition"]);
+        if (options?.instant ?? false) {
+          goToView(tourFText["fullImageStraight"], true);
+        } else {
+          flyThrough(
+            [tourFText["initialPosition"], 0],
+            [tourFText["fullImageStraight"], 15],// change to 15
+          );
+        }
       },
-      showOptions: false,
+      showSlider: false,
       showLabels: false,
+      showOptions: false,
+      showRomanView: false,
+      showWebbView: false,
+      showHubbleView: false,
+      disabledButtons: ["controls", "about-image", "info", "images"],
     },
     {
-      // slow zoom and pan out to the image center
-      id: "zoom-out",
+      // pan and zoom, with the gesture hint
+      id: "roman-explore",
       title: "",
-      text: tourFText["zoom-out"].text,
-      setup: async () => {
+      text: tourFText["roman-explore"].text,
+      showGesture: true,
+      setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        flyToMainImage(wtml, 10);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
       },
+      showSlider: false,
+      showLabels: false,
       showOptions: false,
+      showRomanView: false,
+      showWebbView: false,
+      showHubbleView: false,
+      disabledButtons: ["controls", "about-image", "info", "images"],
     },
     {
-      // zoom back in and pan over to other locations
-      id: "zoom-in",
+      // the controls open with Roman outline on so user can guess how many pointings made
+      // the image
+      id: "roman-fov",
       title: "",
-      text: tourFText["zoom-in"].text,
-      comparisons: ["tourF-zoom-hst"],
-      setup: async () => {
-        flyToAndFadeComparison("tourF-zoom-hst", 5);
+      text: tourFText["roman-fov"].text,
+      showGesture: false,
+      setup: async (_step, _oldStep, options) => {
+        showComparison(null);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
       },
-      showOptions: false,
+      showSlider: false,
+      showLabels: false,
+      showOptions: true,
+      showRomanView: true,
+      disabledButtons: ["about-image", "info", "images"],
     },
     {
-      // explore
+      // Roman over the background sky
+      id: "slider",
+      title: "",
+      text: tourFText["slider"].text,
+      setup: async (_step, _oldStep, options) => {
+        showComparison(null);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
+      },
+      showSlider: true,
+      showLabels: false,
+      showOptions: true,
+      showRomanView: false,
+      disabledButtons: ["about-image", "info", "images"],
+    },
+    {
+      // Sagittarius A*'s other telescopes, with the slider's pickers open to show how to switch between them
+      id: "compare",
+      title: "",
+      text: tourFText["compare"].text,
+      openSliderPickers: true,
+      // in wavelength order, longest first
+      comparisons: ["tourF-zoom-radio", "tourF-zoom-webb", "tourF-zoom-hst", "tourF-zoom-xray"],
+      setup: async (_step, _oldStep, options) => {
+        showComparison("tourF-zoom-hst", true);
+        goToView(tourFText["sgrAPosition"], options?.instant ?? false);
+      },
+      showSlider: true,
+      showLabels: false,
+      showOptions: false,
+      showRomanView: false,
+      disabledButtons: ["about-image", "info", "images"],
+    },
+    {
+      // the objects
       id: "explore",
-      // the house, as "Back to Tour View": back here after wandering off to the objects
       showHouse: true,
       title: "",
       text: tourFText["explore"].text,
-      
-      setup: async () => {
+      setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        flyToMainImage(wtml, 5);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
       },
+      showSlider: true,
       showLabels: true,
-      showOptions: true,
-    },
-    {
-      // where to next
-      id: "where-next",
-      title: "",
-      text: tourFText["where-next"].text,
-      
-      setup: async () => {
-        showComparison(null);
-      },
-      showLabels: true,
-      showOptions: true,
+      showOptions: false,
+      showRomanView: false,
     },
   ];
 }

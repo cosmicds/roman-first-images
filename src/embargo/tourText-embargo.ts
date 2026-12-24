@@ -2,17 +2,29 @@ import type { TourText } from "../types";
 
 export const tourFText = {
   "title": "Galactic Center",
-  "initialPosition": { "raDeg": 266.4135403320895, "decDeg": -29.008908814578778, "zoomDeg": 0.11789737310886025, "rollDeg": 0 },
+  "initialPosition": { "raDeg": 266.99182248958016, "decDeg": -28.961295619770308, "zoomDeg": 0.5 / 0.9, "rollDeg": 30.424058921446846 },
+  "fullImageStraight": { "raDeg": 266.99182248958016, "decDeg": -28.961295619770308, "zoomDeg": 20.60771182301117 / 0.9, "rollDeg": 30.424058921446846, "widthDeg": 20.857564742152928 / 0.9 },
+  "sgrAPosition": { "raDeg": 266.4156211252523, "decDeg": -29.007614777920917, "zoomDeg": 0.8878978957936545 / 0.9,  "rollDeg": 30.424058921446846 },
   "intro": { "text": [
-    "The center of our galaxy is a treasure trove of stars."] },
-  "zoom-out": { "text": [
-    "Roman can see so much of the sky in just a few pointings."] },
-  "zoom-in": { "text": [
-    "Use the slider to compare Hubble's view with Roman's."] },
+    // "(New here? The Carina Nebula tour shows you how to use this app. Press {icon:images} in the button bar to pick it.)",
+    "The center of our Milky Way Galaxy is a treasure trove of stars. Roman captured 300 MILLION in this one image alone."
+  ] },
+  "roman-explore": { "text": [
+    "There are 10 billion pixels in this image—more than one for every human on Earth!", "Pan around this interactive view, and zoom in to see all the detail Roman captured."
+  ] },
+  "roman-fov": { "text": [
+    `Check "Roman" to turn on its camera outline.`,
+    "How many Roman pointings do you think it took to make this image? Imagine how many pointings Webb or Hubble would need to make the same image!"
+  ] },
+  "slider": { "text": [
+    "Compare Roman's view with the background sky. Thick dust prevents visible light from reaching us, but infrared light, which Roman sees, gets through much of it. Notice how many more stars can be seen by Roman compared with the visible background image."
+  ] },
+  "compare": { "text": [
+    "Sagittarius A*, the black hole at the center of our galaxy, is one of the best-studied parts of our sky.",
+    "Click the label next to the slider to see it in other kinds of light, from radio waves to X-rays."
+  ] },
   "explore": { "text": [
-    "Click on an object to learn more and see other image comparisons."] },
-  "where-next": { "text": [
-    "{icon:lightbulb} Learn more about this image", "{icon:info} Roman Science / User Guide", "{icon:images} Pick another image.  Happy Exploring!"
+    "Click labels of Points of Interest to learn more. Happy Exploring!",
   ] },
 } satisfies TourText;
 

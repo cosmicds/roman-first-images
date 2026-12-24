@@ -33,7 +33,7 @@
         color="color-tone-gray-1"
         @click="modelValue = option.value"
       >
-        {{ option.label }}
+        {{ option.menuLabel ?? option.label }}
       </v-list-item>
     </v-list>
   </v-menu>
@@ -53,6 +53,8 @@ import { computed, onUnmounted, watch } from "vue";
 export interface SliderEndOption {
   value: string;
   label: string;
+  /** the name in the menu, if not the label: the menu has room for more, e.g. "VLA (Radio)" over "VLA" */
+  menuLabel?: string;
   /** the label's text color on the slider (a telescope's footprint color); gray if not given. The menu lists every
    *  name in the same gray */
   color?: string;

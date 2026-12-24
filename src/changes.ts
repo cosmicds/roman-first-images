@@ -23,6 +23,7 @@ export const changes: Change[] = [
       "<strong>Images and content</strong>",
       "<ul>",
       "<li><strong>Abell 3128 grism view:</strong> switch between the color image and the grism image, which spreads each object's light into a spectrum.</li>",
+      "<li><strong>Galactic Center tour</strong> added.</li>",
       "<li><strong>Updated image credits</strong>, a new tour step about the sky buttons, and a refreshed User Guide.</li>",
       "</ul>",
       "<strong>Comparing telescopes</strong>",

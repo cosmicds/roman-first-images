@@ -6,13 +6,14 @@ export const objectsOfInterestF: ObjectOfInterest[] = [
   {
     name: "Sagittarius A*",
     view: { "raDeg": 266.4156211252523, "decDeg": -29.007614777920917, "zoomDeg": 1.2426965982429472 / 0.9, "rollDeg": 120.55032009552541, "widthDeg": 1.5246983235771232 / 0.9 },
-    description: "Herein lies the Milky Way galaxy's central black hole. It is one of the most studied regions of the entire night sky. You can compare Roman's image with views from the X-ray to the radio.",
+    description: "Herein lies the Milky Way galaxy's central black hole. It is one of the most studied regions of the entire night sky. You can compare Roman's image with views across the electromagnetic spectrum from radio to X-ray.",
     comparisons: [
-      'tourF-zoom-xray',
-      'tourF-zoom-hst',
-      // 'tourF-zoom-ground',
-      'tourF-zoom-webb',
+      // in wavelength order, longest first
       'tourF-zoom-radio',
+      'tourF-zoom-webb',
+      // 'tourF-zoom-ground',
+      'tourF-zoom-hst',
+      'tourF-zoom-xray',
     ],
     labelTheta: 150,
     labelRadius: 0.12,
@@ -24,11 +25,12 @@ export const objectsOfInterestF: ObjectOfInterest[] = [
     name: "Galactic Center",
     "view": { "raDeg": 266.4029465428348, "decDeg": -28.972910487199474, "zoomDeg": 5.432127780542276 / 0.9, "rollDeg": 120.55032009552541, "widthDeg": 6.664825615649046 / 0.9 },
     description: "The center of our Milky Way is the closest place where we can study a supermassive black hole and its surroundings. Thick gas and dust clouds make it impossible to see towards the center in visible light. Images taken in radio, infrared, and X-rays provide insights on how our galaxy formed.",
+    // in wavelength order, longest first
     comparisons: [
-      'tourF-wide-xray',
-      'tourF-wide-hst',
-      // 'tourF-wide-ground',
       'tourF-wide-radio',
+      // 'tourF-wide-ground',
+      'tourF-wide-hst',
+      'tourF-wide-xray',
     ],
     labelTheta: 180,
     labelRadius: 0.6,
@@ -136,6 +138,7 @@ export const objectsOfInterestB: ObjectOfInterest[] = [
     
     Compare Roman's view with Hubble and Webb! Roman captures a much larger image than either.
     `,
+    // in wavelength order, longest first
     comparisons: ["tourB-1-jwst", "tourB-1-hst"],
   },
   {
