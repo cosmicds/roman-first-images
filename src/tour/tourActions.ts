@@ -84,6 +84,9 @@ export interface ObjectOfInterest {
    *  region circle. Default 0.625 × radius (inside the circle), or 0.625 × zoomDeg / 12 without one */
   labelRadius?: number;
   startOnRoman?: boolean;
+  /** a card made for a comparison picked from the menu that no object lists (RomanFirstLook's pickComparison): its
+   *  name as the title, its credit, and no description */
+  comparisonOnly?: boolean;
 }
 
 // the comparisons wtml, loaded once by the app; comparisons are found in it by key
@@ -331,24 +334,27 @@ export function flyToMainImage(wtml: WtmlLoaderReturn, duration: number) {
   );
 }
 
-export function flyToComparison(key: ComparisonKey, duration: number) {
+/** where to look at the comparison: its place in the comparisons wtml, framed by its widthDeg; null before it's loaded */
+export function comparisonView(key: ComparisonKey): View | null {
   const _place = comparisonPlace(key);
   if (!_place) {
-    return Promise.resolve(false);
+    return null;
   }
-  
+
   const place = copyPlace(_place);
-  
-  return flyToView(
-    {
-      raDeg: place.get_RA() * 15,
-      decDeg: place.get_dec(),
-      zoomDeg: place.get_zoomLevel(),
-      rollDeg: place.get_camParams().rotation * R2D,
-      widthDeg: comparisons[key]?.widthDeg,
-    },
-    duration,
-  );
+
+  return {
+    raDeg: place.get_RA() * 15,
+    decDeg: place.get_dec(),
+    zoomDeg: place.get_zoomLevel(),
+    rollDeg: place.get_camParams().rotation * R2D,
+    widthDeg: comparisons[key]?.widthDeg,
+  };
+}
+
+export function flyToComparison(key: ComparisonKey, duration: number) {
+  const view = comparisonView(key);
+  return view ? flyToView(view, duration) : Promise.resolve(false);
 }
 
 /** put the comparison up with Roman showing, fly to it, then fade it in */

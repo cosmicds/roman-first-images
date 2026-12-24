@@ -626,7 +626,7 @@
               :image="mode"
               :comparison="shownComparison ?? undefined"
               :opacity="sliderTowardTopLayer"
-              :object-of-interest="selectedObject?.name ?? undefined"
+              :object-of-interest="(!selectedObject?.comparisonOnly && selectedObject?.name) || undefined"
             >
               <icon-button
                 id="share-view-button"
@@ -832,7 +832,7 @@
                           Recenter Object
                         </v-btn>
                         <p
-                          v-for="(paragraph, index) in selectedObject.description.split(/\n\s*\n/)"
+                          v-for="(paragraph, index) in selectedObject.description.split(/\n\s*\n/).filter((p) => p.trim())"
                           :key="index"
                           v-html="simpleMarkdownParse(paragraph)"
                         ></p>
@@ -845,34 +845,28 @@
                             v-slot="{ imageset }"
                             :imageset="place?.get_studyImageset()"
                           >
-                            <!-- the shown telescope's image, under its own heading: its description and credits, each
-                                 if it has one; left out if it has neither -->
-                            <template
-                              v-if="place?.htmlDescription?.trim() || imageset?.get_creditsText()"
+                            <!-- the shown telescope's image's credit, after the telescope's name, as plain text (some are
+                                 long), then an open-in-new icon linking to its source if the WTML gives one; left out if it has no
+                                 credit. (The WTML's Description isn't shown on the card) -->
+                            <p
+                              v-if="imageset?.get_creditsText()"
+                              class="selected-comparison-credit"
                             >
-                              <h4 class="selected-comparison-heading">
-                                About {{ comparisons[shownComparison]?.shortName }} Image
-                              </h4>
-                              <p
-                                v-if="place?.htmlDescription?.trim()"
-                                v-html="place.htmlDescription"
-                              ></p>
-                              <p
-                                v-if="imageset?.get_creditsText()"
-                              >
-                                <small><em>
-                                  <a
-                                    v-if="imageset.get_creditsUrl()"
-                                    :href="imageset.get_creditsUrl()"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    {{ imageset.get_creditsText() }}
-                                  </a>
-                                  <span v-else>{{ imageset.get_creditsText() }}</span>
-                                </em></small>
-                              </p>
-                            </template>
+                              <!-- the space inside the label: Vue drops the whitespace between the two tags -->
+                              <strong>{{ comparisons[shownComparison]?.shortName }} image credit: </strong>
+                              {{ imageset.get_creditsText() }}
+                              <a
+                                v-if="imageset.get_creditsUrl()"
+                                class="selected-comparison-source"
+                                :href="imageset.get_creditsUrl()"
+                                :aria-label="`${comparisons[shownComparison]?.shortName} image source (opens in a new tab)`"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              ><v-icon
+                                icon="mdi-open-in-new"
+                                size="1em"
+                              /></a>
+                            </p>
                           </local-scope>
                         </local-scope>
                       </div>
@@ -2342,7 +2336,7 @@ watch(opacity, store.setForegroundOpacity);
 // tour //
 import { useTour } from "./composables/useTour";
 import { tourTitles, comparisons, comparisonsWtmlFile, type ComparisonKey } from "./disembargo";
-import { comparisonDescription, comparisonOpacity, comparisonPlace, flyToComparison, flyToView, mainImageFit, setComparisonsWtml, setMainImageFit, shownComparison, showComparison, type ObjectOfInterest } from "./tour/tourActions";
+import { comparisonDescription, comparisonOpacity, comparisonPlace, comparisonView, flyToComparison, flyToView, mainImageFit, setComparisonsWtml, setMainImageFit, shownComparison, showComparison, type ObjectOfInterest } from "./tour/tourActions";
 import type { SliderEndOption } from "./components/SliderEndPicker.vue";
 import { alternateImageAWtml } from "./tourIndex";
 
@@ -2589,10 +2583,19 @@ function objectForComparison(key: ComparisonKey): ObjectOfInterest | null {
   }
   return null;
 }
+// A comparison no object lists gets a card of its own, so its credit has somewhere to show: titled with its name, no
+// description (the card's credit line comes from the comparison, as on any card). It works as an object's card does
+// (Recenter Object flies back to the comparison and shows it again), but isn't counted or shared as an object
+function comparisonOnlyObject(key: ComparisonKey): ObjectOfInterest | null {
+  const view = comparisonView(key);
+  const name = comparisons[key]?.name;
+  return view && name ? { name, view, description: "", comparisons: [key], comparisonOnly: true } : null;
+}
 
 const selectedObjectComparisons = computed(() => objectComparisons(selectedObject.value));
 watch(selectedObject, (object: ObjectOfInterest | null) => {
-  if (object != null) {
+  // a comparison's own card (comparisonOnly) isn't an object of interest, so isn't counted as one
+  if (object != null && !object.comparisonOnly) {
     const image = modeImages[mode.value];
     const objects = tourObjectsOfInterest[image];
     if (objects) {
@@ -2956,7 +2959,7 @@ function pickComparison(key: ComparisonKey | null) {
     // the comparison's object, with its card up, as clicking the object does (selectObject) but without its own
     // camera move or comparison. In the tick, after any dismissal's tour cleanup, which would clear it again. Opening
     // the tour with an object selected skips the tour's reset (the showTour watcher)
-    const object = key ? objectForComparison(key) : null;
+    const object = key ? (objectForComparison(key) ?? comparisonOnlyObject(key)) : null;
     if (object) {
       noteTourStepView();
       selectedObject.value = object;
@@ -5094,7 +5097,13 @@ h4 {
   flex: none;
 }
 
-.selected-comparison-heading {
+.selected-comparison-credit {
   margin-top: 1em;
+}
+
+.selected-comparison-source {
+  text-decoration: none;
+  // the icon sits on the text's baseline, as a character would
+  vertical-align: baseline;
 }
 </style>
