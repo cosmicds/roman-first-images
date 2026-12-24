@@ -38,7 +38,7 @@ export const tourParts: Record<TourName, TourPart> = {
   tourC: { wtmlFile: "./imageC-embargo.wtml", create: createTourC, objectsOfInterest: objectsOfInterestC, info: imageInfoC, unreleased: true },
   tourD: { wtmlFile: "./imageD-embargo.wtml", create: createTourD, objectsOfInterest: objectsOfInterestD, info: imageInfoD, unreleased: true },
   tourE: { wtmlFile: "./imageE-embargo.wtml", create: createTourE, objectsOfInterest: objectsOfInterestE, info: imageInfoE, unreleased: true },
-  tourF: { wtmlFile: "./imageF-embargo.wtml", create: createTourF, objectsOfInterest: objectsOfInterestF, info: imageInfoF, unreleased: true },
+  tourF: { wtmlFile: "./imageF-embargo.wtml", create: createTourF, objectsOfInterest: objectsOfInterestF, info: imageInfoF },
 };
 
 // tour names in display order, from tourOrder
