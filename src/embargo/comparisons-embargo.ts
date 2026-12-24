@@ -6,7 +6,7 @@ export const comparisons = {
   "tourF-zoom-webb": { iset: "IRS 3 Field (NIRCam image) [jwst]", name: "Sgr A* region (Webb)", shortName: "Webb" },
   "tourF-zoom-hst": { iset: "Galactic Centre [hubble]", name: "Sgr A* region (Hubble)", shortName: "Hubble" },
   "tourF-zoom-ground": { iset: "Stars around Sgr A* in July 2021 [eso]", name: "Stars around Sgr A* in July 2021", shortName: "Ground/AO" },
-  "tourF-zoom-radio": { iset: "Sgr A West 3.6cm (Radio) [radio]", name: "Radio View of Sgr A* region", shortName: "Radio" },
+  "tourF-zoom-radio": { iset: "Sgr A West 3.6cm (Radio) [radio]", name: "Radio View of Sgr A* region", shortName: "VLA" },
   "tourF-zoom-xray": { iset: "Sagittarius A* Swarm [chandra]", name: "X-Ray view of Sgr A* region", shortName: "Chandra" },
   "tourF-wide-ground": { iset: "HAWK-I view of the Milky Way’s central region [eso]", name: "High resolution NIR view of Galactic Center", shortName: "Infrared (Ground)" },
   "tourF-wide-xray": { iset: "Galactic Center [chandra]", name: "X-Ray view of Galactic Center", shortName: "Chandra" },

@@ -91,7 +91,8 @@ export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
       title: "",
       text: tourFText["compare"].text,
       openSliderPickers: true,
-      comparisons: ["tourF-zoom-hst", "tourF-zoom-webb", "tourF-zoom-xray", "tourF-zoom-radio"],
+      // in wavelength order, longest first
+      comparisons: ["tourF-zoom-radio", "tourF-zoom-webb", "tourF-zoom-hst", "tourF-zoom-xray"],
       setup: async (_step, _oldStep, options) => {
         showComparison("tourF-zoom-hst", true);
         goToView(tourFText["sgrAPosition"], options?.instant ?? false);

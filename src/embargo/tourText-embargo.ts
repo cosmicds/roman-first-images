@@ -23,7 +23,7 @@ export const tourFText = {
   ] },
   "compare": { "text": [
     "Sagittarius A*, the black hole at the center of our galaxy, has been studied by many telescopes.",
-    "Click the label next to the slider to switch between Hubble, Webb, Chandra (X-ray) and radio views."
+    "Click the label next to the slider to switch between views from the VLA (radio), Webb (infrared), Hubble (visible), and Chandra (X-ray)."
   ] },
   "explore": { "text": [
     "Click labels of Points of Interest to learn more. Happy Exploring!",
