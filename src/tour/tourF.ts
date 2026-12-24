@@ -73,7 +73,7 @@ export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
       showLabels: false,
       showOptions: true,
       showRomanView: true,
-      disabledButtons: ["controls", "about-image", "info", "images"],
+      disabledButtons: ["about-image", "info", "images"],
     },
     {
       // Roman over the background sky
