@@ -1,5 +1,5 @@
 import type { TourSetup } from "../types";
-import { goToView, flyToMainImage, showComparison } from "./tourActions";
+import { goToView, flyToMainImage, flyThrough, showComparison } from "./tourActions";
 import type { WtmlLoaderReturn } from "../composables/useWtmlLoader";
 import { tourFText } from "../embargo/tourText-embargo";
 import { featuredImagesetsSetup } from "./utils";
@@ -17,28 +17,24 @@ export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
       id: "intro",
       title: "",
       text: tourFText["intro"].text,
-      setup: async () => {
-        showComparison(null);
-        goToView(tourFText["initialPosition"]);
-      },
-      showSlider: false,
-      showLabels: false,
-      showOptions: false,
-      showRomanView: false,
-    },
-    {
-      // slow zoom and pan out to the image center
-      id: "zoom-out",
-      title: "",
-      text: tourFText["zoom-out"].text,
       setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        flyToMainImage(wtml, options?.instant ? 0 : 10);
+        if (options?.instant ?? false) {
+          goToView(tourFText["fullImageStraight"], true);
+        } else {
+          flyThrough(
+            [tourFText["initialPosition"], 0],
+            [tourFText["fullImageStraight"], 15],// change to 15
+          );
+        }
       },
       showSlider: false,
       showLabels: false,
       showOptions: false,
       showRomanView: false,
+      showWebbView: false,
+      showHubbleView: false,
+      disabledButtons: ["controls", "about-image", "info", "images"],
     },
     {
       // pan and zoom, with the gesture hint
@@ -48,28 +44,36 @@ export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
       showGesture: true,
       setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        flyToMainImage(wtml, options?.instant ? 0 : 2);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
       },
       showSlider: false,
       showLabels: false,
       showOptions: false,
       showRomanView: false,
+      showWebbView: false,
+      showHubbleView: false,
+      disabledButtons: ["controls", "about-image", "info", "images"],
     },
     {
-      // the controls open, for the visitor to turn on Roman's outline themselves and guess how many pointings made
-      // the image: so the outline starts off (Carina's turns it on)
+      // the controls open with Roman outline on so user can guess how many pointings made
+      // the image
       id: "roman-fov",
       title: "",
       text: tourFText["roman-fov"].text,
       showGesture: false,
       setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        flyToMainImage(wtml, options?.instant ? 0 : 2);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
       },
       showSlider: false,
       showLabels: false,
       showOptions: true,
-      showRomanView: false,
+      showRomanView: true,
+      disabledButtons: ["controls", "about-image", "info", "images"],
     },
     {
       // Roman over the background sky
@@ -78,12 +82,15 @@ export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
       text: tourFText["slider"].text,
       setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        flyToMainImage(wtml, options?.instant ? 0 : 2);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
       },
       showSlider: true,
       showLabels: false,
       showOptions: true,
       showRomanView: false,
+      disabledButtons: ["about-image", "info", "images"],
     },
     {
       // Sagittarius A*'s other telescopes, with the slider's pickers open to show how to switch between them
@@ -101,17 +108,19 @@ export function createTourF(wtml: WtmlLoaderReturn): TourSetup[] {
       showLabels: false,
       showOptions: false,
       showRomanView: false,
+      disabledButtons: ["about-image", "info", "images"],
     },
     {
       // the objects
       id: "explore",
-      // the house, as "Back to Tour View": back here after wandering off to the objects
       showHouse: true,
       title: "",
       text: tourFText["explore"].text,
       setup: async (_step, _oldStep, options) => {
         showComparison(null);
-        flyToMainImage(wtml, options?.instant ? 0 : 5);
+        flyThrough(
+          [tourFText["fullImageStraight"], 0],
+        );
       },
       showSlider: true,
       showLabels: true,
