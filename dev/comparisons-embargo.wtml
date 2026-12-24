@@ -45,6 +45,8 @@
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA, and The Hubble Heritage Team (STScI/AURA); Acknowledgment: N. Smith (University of California, Berkeley)</Credits>
+      <CreditsUrl>https://science.nasa.gov/asset/hubble/hubble-image-of-ngc-3324/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-opo0834a.jpg    </ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -91,6 +93,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA, CSA, STScI</Credits>
+      <CreditsUrl>https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/jwst/weic2205a/thumb.jpg    </ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -136,6 +140,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA, Hubble Space Telescope Orion Treasury Project Team, Massimo Robberto (STScI, ESA)</Credits>
+      <CreditsUrl>https://science.nasa.gov/asset/hubble/hubbles-sharpest-view-of-the-orion-nebula/</CreditsUrl>
       <ThumbnailUrl>http://www.worldwidetelescope.org/wwtweb/thumbnail.aspx?name=hst_m42_7    </ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -181,6 +187,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>MPG/ESO 2.2-Metre Telescope</Credits>
+      <CreditsUrl>https://www.eso.org/public/images/eso9931c/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/eso/eso9931c/thumb.jpg        </ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -226,6 +234,8 @@
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA/CXC/NCSU/K.J.Borkowski et al.</Credits>
+      <CreditsUrl>https://chandra.harvard.edu/photo/2008/n132d/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Chandra-388.jpg        </ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -271,6 +281,8 @@
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>ESA/Hubble and NASA</Credits>
+      <CreditsUrl>https://esahubble.org/images/potw1013a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-potw1013a.jpg        </ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -316,6 +328,8 @@
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>ESA/Hubble &amp; NASA</Credits>
+      <CreditsUrl>https://esahubble.org/images/potw1840a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-potw1840a.jpg        </ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -363,6 +377,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>	X-ray: NASA/CXC/GSFC/B. J. Williams et al.; Optical: NASA/ESA/STScI</Credits>
+      <CreditsUrl>https://chandra.harvard.edu/photo/2022/snr0519/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/chandra/2022-snr0519/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -408,6 +424,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>ESO/VMC Survey</Credits>
+      <CreditsUrl>https://www.eso.org/public/images/eso1914a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/eso/eso1914a/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -453,6 +471,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA, and The Hubble Heritage Team (STScI/AURA); Acknowledgment: P. Goudfrooij (STScI)</Credits>
+      <CreditsUrl>https://science.nasa.gov/asset/hubble/the-dusty-galaxy-ngc-1316/</CreditsUrl>
       <ThumbnailUrl>http://www.worldwidetelescope.org/wwtweb/thumbnail.aspx?name=1601413419</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -498,6 +518,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NRAO/AUI/NSF, observers Ed Fomalont (NRAO), Ron Ekers (ATNF), Wil van Breugel (UC-Berkeley), Kate Ebneter (UC-Berkeley)</Credits>
+      <CreditsUrl>https://www.astropix.org/image/nrao/NRAO_Gallery53a</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/nrao/nrao_nrao_gallery53a/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -543,6 +565,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>VST/ESO/A. Grado and L. Limatola</Credits>
+      <CreditsUrl>https://www.eso.org/public/images/eso1734a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/eso/eso1734a/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -589,6 +613,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>ESA/Webb, NASA &amp; CSA, F. Peißker, J. Lu, F. Yusef-Zadeh, N. B. Sabha, C. Chan</Credits>
+      <CreditsUrl>https://www.esa.int/media/irs-3-field-nircam-image</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/jwst/weic2617c/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -634,6 +660,8 @@
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA, and the Hubble Heritage Team (STScI/AURA) Acknowledgment: NASA, ESA, T. Do and A. Ghez (UCLA), and V. Bajaj (STScI)</Credits>
+      <CreditsUrl>https://esahubble.org/images/heic1606a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-heic1606a.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -679,6 +707,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>EST/VLTI/GRAVITY collaboration</Credits>
+      <CreditsUrl>https://www.eso.org/public/images/eso2119e/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/eso/eso2119e/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -724,6 +754,8 @@
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NRAO/VLA</Credits>
+      <CreditsUrl>https://lweb.cfa.harvard.edu/~jzhao/GC/dyn/</CreditsUrl>
       <ThumbnailUrl>http://www.worldwidetelescope.org/wwtweb/thumbnail.aspx?name=sgra-x</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -771,6 +803,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA/CXC/Columbia Univ./C. Hailey et al.</Credits>
+      <CreditsUrl>https://chandra.harvard.edu/photo/2018/sgra_swarm/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/chandra/2018-sgra_swarm/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -816,6 +850,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>ESO/VLT/Nogueras-Lara et al.</Credits>
+      <CreditsUrl>https://www.eso.org/public/images/eso1920a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/eso/eso1920a/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -861,6 +897,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA/UMass/D.Wang et al.</Credits>
+      <CreditsUrl>https://chandra.harvard.edu/photo/2002/gcenter/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Chandra-109.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -906,6 +944,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA and Q.D. Wang (University of Massachusetts, Amherst)</Credits>
+      <CreditsUrl>https://esahubble.org/images/opo0902a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-opo0902a.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -951,6 +991,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA and Q.D. Wang (University of Massachusetts, Amherst)</Credits>
+      <CreditsUrl>https://esahubble.org/images/opo0902b/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-opo0902b.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -996,6 +1038,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>SARAO/MeerKAT</Credits>
+      <CreditsUrl>https://www.sarao.ac.za/media-releases/new-meerkat-radio-image-reveals-complex-heart-of-the-milky-way/</CreditsUrl>
       <ThumbnailUrl>http://www.worldwidetelescope.org/wwtweb/thumbnail.aspx?name=gc-p-bcd</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -1032,6 +1076,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       ElevationModel="False"
       StockSet="False"
       WidthFactor="2">
+      <Credits>NASA/Ginsburg et al.</Credits>
+      <CreditsUrl>https://news.ufl.edu/2023/12/milky-way-brick-revealed/</CreditsUrl>
       <ThumbnailUrl>https://projects.cosmicds.cfa.harvard.edu/cds-website/wwt-content/JWST-Brick-wstars/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -1077,6 +1123,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="1"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA &amp; ESA</Credits>
+      <CreditsUrl>https://esahubble.org/images/potw1521a/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/vamp/thumb-Hubble-potw1521a.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
@@ -1122,6 +1170,8 @@ This black hole bounty consists of stellar-mass black holes, which typically wei
       WidthFactor="2"
       MeanRadius="0"
       ReferenceFrame="">
+      <Credits>NASA, ESA, CSA, STScI, A. Ginsburg (University of Florida), N. Budaiev (University of Florida), T. Yoo (University of Florida). Image processing: A. Pagan (STScI)</Credits>
+      <CreditsUrl>https://esawebb.org/images/weic2520b/</CreditsUrl>
       <ThumbnailUrl>https://data1.wwtassets.org/feeds/jwst/weic2520b/thumb.jpg</ThumbnailUrl>
     </ImageSet>
   </Place>
