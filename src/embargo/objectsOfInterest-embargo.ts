@@ -25,11 +25,12 @@ export const objectsOfInterestF: ObjectOfInterest[] = [
     name: "Galactic Center",
     "view": { "raDeg": 266.4029465428348, "decDeg": -28.972910487199474, "zoomDeg": 5.432127780542276 / 0.9, "rollDeg": 120.55032009552541, "widthDeg": 6.664825615649046 / 0.9 },
     description: "The center of our Milky Way is the closest place where we can study a supermassive black hole and its surroundings. Thick gas and dust clouds make it impossible to see towards the center in visible light. Images taken in radio, infrared, and X-rays provide insights on how our galaxy formed.",
+    // in wavelength order, longest first
     comparisons: [
-      'tourF-wide-xray',
-      'tourF-wide-hst',
-      // 'tourF-wide-ground',
       'tourF-wide-radio',
+      // 'tourF-wide-ground',
+      'tourF-wide-hst',
+      'tourF-wide-xray',
     ],
     labelTheta: 180,
     labelRadius: 0.6,
@@ -137,6 +138,7 @@ export const objectsOfInterestB: ObjectOfInterest[] = [
     
     Compare Roman's view with Hubble and Webb! Roman captures a much larger image than either.
     `,
+    // in wavelength order, longest first
     comparisons: ["tourB-1-jwst", "tourB-1-hst"],
   },
   {

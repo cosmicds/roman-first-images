@@ -11,7 +11,7 @@ export const comparisons = {
   "tourF-wide-ground": { iset: "HAWK-I view of the Milky Way’s central region [eso]", name: "High resolution NIR view of Galactic Center", shortName: "Ground", menuName: "Ground (Infrared)" },
   "tourF-wide-xray": { iset: "Galactic Center [chandra]", name: "X-Ray view of Galactic Center", shortName: "Chandra", menuName: "Chandra (X-ray)" },
   "tourF-wide-hst": { iset: "Milky Way [hubble]", name: "Hubble view of Galactic Center", shortName: "Hubble", menuName: "Hubble (Infrared)" },
-  "tourF-wide-radio": { iset: "Galactic Center 90cm (Radio) [radio]", name: "Radio view of Galactic Center", shortName: "Radio", menuName: "MeerKat (Radio)" },
+  "tourF-wide-radio": { iset: "Galactic Center 90cm (Radio) [radio]", name: "Radio view of Galactic Center", shortName: "Radio", menuName: "MeerKAT (Radio)" },
   "tourF-wide-spitzer": { iset: "Milky Way [hubble+spitzer]", name: "Hubble + Spitzer view of Galactic Center", shortName: "Hubble/Spitzer", menuName: "Hubble + Spitzer (Infrared)" },
   "tourF-brick-webb": { iset: "JWST Brick with stars", name: "The Brick (Webb)", shortName: "Webb", menuName: "Webb (Infrared)" },
   "tourF-arches-hst": { iset: "Arches Cluster [hubble]", name: "Arches Cluster (Hubble)", shortName: "Hubble", menuName: "Hubble (Infrared)" },
