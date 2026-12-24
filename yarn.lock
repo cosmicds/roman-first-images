@@ -114,8 +114,9 @@ __metadata:
     "@types/node": "npm:^25.9.8"
     "@vitejs/plugin-vue": "npm:^6.0.9"
     "@vueuse/core": "npm:^13.1.0"
-    "@wwtelescope/engine": "npm:^7.41.0"
-    "@wwtelescope/engine-pinia": "npm:^0.17.0"
+    "@wwtelescope/engine": "npm:^7.44.0"
+    "@wwtelescope/engine-pinia": "npm:^0.18.1"
+    "@wwtelescope/engine-types": "npm:^0.11.0"
     earcut: "npm:^3.2.4"
     eslint: "npm:^10.11.0"
     eslint-plugin-vue: "npm:^10.11.1"
@@ -324,6 +325,15 @@ __metadata:
     "@fortawesome/fontawesome-svg-core": ~1 || ~6 || ~7
     vue: ">= 3.0.0 < 4"
   checksum: 10/a7468f4fa1eabe4010d5d3c577ecf6fc6a4ba2a00ace5ba8a4848448d1476eab8c60751f71e391fd6abdffa5249218620a5ceadad7b7752bca0ab79770df0e67
+  languageName: node
+  linkType: hard
+
+"@gltf-transform/core@npm:^4.5.1":
+  version: 4.5.1
+  resolution: "@gltf-transform/core@npm:4.5.1"
+  dependencies:
+    property-graph: "npm:^4.1.0"
+  checksum: 10/411952e7344d04504c684fa37058fa7b6effbe9995d7b318942c5628b84c4ee68cc2125de8ea2b91a9b9ed8b5de3f77515a8bad844aeae0fec6637f6d6bce786
   languageName: node
   linkType: hard
 
@@ -1023,10 +1033,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wwtelescope/engine-types@npm:>=0.10.0":
-  version: 0.10.0
-  resolution: "@wwtelescope/engine-types@npm:0.10.0"
-  checksum: 10/75920843b9a9c470d8cc6d892239b798de1157874f02be34393303fc7d19a8058f39dd39c0bb098c282b09d3f452b8248408a55bbd5d22f7977a07cc2f7c3d7a
+"@wwtelescope/engine-pinia@npm:^0.18.1":
+  version: 0.18.1
+  resolution: "@wwtelescope/engine-pinia@npm:0.18.1"
+  dependencies:
+    "@wwtelescope/astro": "npm:>=0.2.2"
+    "@wwtelescope/engine": "npm:^7.42.1"
+    "@wwtelescope/engine-helpers": "npm:>=0.18.0"
+    "@wwtelescope/engine-types": "npm:>=0.10.0"
+    pinia: "npm:^2.0.22"
+    vue: "npm:^3"
+  checksum: 10/2c8aace7cabe83e238844c3b6c21f8a34e93446efe9f399f3a5624249e3e8a3ecbfacf99eb429fcd2effa8fc5518687d64a37bae6f1f8db1af549f19488c191f
+  languageName: node
+  linkType: hard
+
+"@wwtelescope/engine-types@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@wwtelescope/engine-types@npm:0.11.0"
+  checksum: 10/1c647cd63dd47a348a942d0981376cf1ce0ce34975d8d15d27b7f6c3aa4cbc9fac24ef35858fd82a80ea273aa5dc49365b71f86736236805bfa33eb9124d573a
   languageName: node
   linkType: hard
 
@@ -1038,6 +1062,18 @@ __metadata:
     pako: "npm:^1.0.11"
     uuid: "npm:^14.0.0"
   checksum: 10/fc68e3fb1e4bf1ca70b6fbd2e32b70fdb4ed383448e87a465c68775b9018e42e6d695eaf4b429c396d442e43af31c7da01f80e552fe7c09cbc2e7c26505ade2c
+  languageName: node
+  linkType: hard
+
+"@wwtelescope/engine@npm:^7.42.1, @wwtelescope/engine@npm:^7.44.0":
+  version: 7.44.0
+  resolution: "@wwtelescope/engine@npm:7.44.0"
+  dependencies:
+    "@gltf-transform/core": "npm:^4.5.1"
+    "@wwtelescope/engine-types": "npm:>=0.11.0"
+    pako: "npm:^1.0.11"
+    uuid: "npm:^14.0.0"
+  checksum: 10/93b339c79025e4b529b76a551815511adbf9955c64162b04210cfc8a87cfeb4067bc8d1e6ab0d423e694bab96b9f7f623ac2458ae61a6c9b40d6061b1b2cb4b5
   languageName: node
   linkType: hard
 
@@ -2403,6 +2439,13 @@ __metadata:
     retry: "npm:^0.12.0"
     signal-exit: "npm:^3.0.2"
   checksum: 10/000a4875f543f591872b36ca94531af8a6463ddb0174f41c0b004d19e231d7445268b422ff1ea595e43d238655c702250cd3d27f408e7b9d97b56f1533ba26bf
+  languageName: node
+  linkType: hard
+
+"property-graph@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "property-graph@npm:4.1.0"
+  checksum: 10/83e5dba3304f622483c689f2ca6fd9e911e8c07d2e83298c5b41512f2a47e5ad0c9d900cc7a071888754beae9e97bcd23200e234f52c627731740a396ba40f1e
   languageName: node
   linkType: hard
 
