@@ -2,9 +2,9 @@ import type { TourText } from "../types";
 
 export const tourFText = {
   "title": "Galactic Center",
-  "initialPosition": { "raDeg": 266.99182248958016, "decDeg": -28.961295619770308, "zoomDeg": 0.5 / 0.9, "rollDeg": 30.424058921446846, "widthDeg": 24.50646811385112 / 0.9 },
-  "fullImageStraight": { "raDeg": 266.99182248958016, "decDeg": -28.961295619770308, "zoomDeg": 20.60771182301117 / 0.9, "rollDeg": 30.424058921446846, "widthDeg": 24.50646811385112 / 0.9 },
-  "sgrAPosition": { "raDeg": 266.4156211252523, "decDeg": -29.007614777920917, "zoomDeg": 1.2426965982429472 / 0.9, "rollDeg": 30.424058921446846 },
+  "initialPosition": { "raDeg": 266.99182248958016, "decDeg": -28.961295619770308, "zoomDeg": 0.5 / 0.9, "rollDeg": 30.424058921446846 },
+  "fullImageStraight": { "raDeg": 266.99182248958016, "decDeg": -28.961295619770308, "zoomDeg": 20.60771182301117 / 0.9, "rollDeg": 30.424058921446846, "widthDeg": 20.857564742152928 / 0.9 },
+  "sgrAPosition": { "raDeg": 266.4156211252523, "decDeg": -29.007614777920917, "zoomDeg": 0.8878978957936545 / 0.9,  "rollDeg": 30.424058921446846 },
   "intro": { "text": [
     // "(New here? The Carina Nebula tour shows you how to use this app. Press {icon:images} in the button bar to pick it.)",
     "The center of our Milky Way Galaxy is a treasure trove of stars. Roman captured 300 MILLION in this one image alone."
