@@ -22,6 +22,8 @@ export interface Comparison {
   iset: string;
   name: string;
   shortName: string;
+  /** the slider's menu lists it by this, in place of shortName: room for more than the label on the slider has */
+  menuName?: string;
   /** the width to fit when flying to it, in its place's ZoomLevel units; with it, the view is a box (see View) */
   widthDeg?: number;
 }
